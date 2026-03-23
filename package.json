@@ -1,0 +1,54 @@
+{
+  "name": "iso-grid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bunx vite",
+    "build": "bun run scripts/run-task.mjs build \"bunx vite build\"",
+    "preview": "bunx vite preview",
+    "typecheck": "bun run scripts/run-task.mjs typecheck \"bunx tsc --noEmit\"",
+    "lint": "bun run scripts/run-task.mjs lint \"bunx oxlint . --deny-warnings\"",
+    "lint:fix": "bun run scripts/run-task.mjs lint-fix \"bunx oxlint . --fix\"",
+    "format": "bun run scripts/run-task.mjs format \"bunx oxfmt --write .\"",
+    "format:check": "bun run scripts/run-task.mjs format-check \"bunx oxfmt --check .\"",
+    "test": "bun run scripts/run-task.mjs test \"bunx vitest run --coverage\"",
+    "test:watch": "bunx vitest",
+    "check": "bun run scripts/run-task.mjs check \"bunx oxfmt --check . && bunx oxlint . --deny-warnings && bunx tsc --noEmit && bunx vitest run --coverage\"",
+    "vp:check": "vp check",
+    "vp:test": "vp test",
+    "vp:build": "vp build"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-color": "^2.19.3",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@gsap/react": "^2.1.2",
+    "@tailwindcss/postcss": "^4.1.13",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.5.2",
+    "@types/react": "^19.1.16",
+    "@types/react-color": "^3.0.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "@vitest/coverage-v8": "^4.1.0",
+    "jsdom": "^26.1.0",
+    "oxfmt": "^0.41.0",
+    "oxlint": "^1.56.0",
+    "rolldown": "^1.0.0-rc.10",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.8.2",
+    "vite": "^8.0.0",
+    "vite-plus": "^0.1.13",
+    "vitest": "^4.1.0"
+  },
+  "engines": {
+    "bun": ">=1.2.0",
+    "node": ">=20.19.0"
+  },
+  "packageManager": "bun@1.2.10"
+}

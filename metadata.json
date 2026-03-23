@@ -1,0 +1,5 @@
+{
+  "name": "🌫️ ISO-TOOL / gh",
+  "description": "An interactive tool to generate custom isometric grids and export them as SVG or PNG. Adjust width, depth, and height to create the perfect grid for your design projects.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Surface Colors */
+  --surface-1: #18181b;
+  --surface-2: #27272a;
+  --surface-3: #3f3f46;
+
+  /* Gradients */
+  --grad-surface: linear-gradient(180deg, rgba(39, 39, 42, 1) 0%, rgba(24, 24, 27, 1) 100%);
+  --grad-surface-hover: linear-gradient(180deg, rgba(63, 63, 70, 1) 0%, rgba(39, 39, 42, 1) 100%);
+  --grad-pressed: linear-gradient(180deg, rgba(9, 9, 11, 1) 0%, rgba(24, 24, 27, 1) 100%);
+
+  --grad-primary: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  --grad-primary-hover: linear-gradient(180deg, #818cf8 0%, #6366f1 100%);
+
+  /* Tactile Shadows */
+  --shadow-tactile:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 0 rgba(0, 0, 0, 0.5),
+    0 2px 4px -1px rgba(0, 0, 0, 0.3);
+
+  --shadow-tactile-pressed:
+    inset 0 2px 4px 0 rgba(0, 0, 0, 0.6), inset 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+
+  --shadow-trench:
+    inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 0 2px rgba(0, 0, 0, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+  background-color: #050505;
+  color: #e4e4e7;
+  background-image: radial-gradient(circle at center, #18181b 0%, #000000 100%);
+}
+
+.font-sans {
+  font-family: "Inter", sans-serif;
+}
+
+.font-mono {
+  font-family: "Google Sans Code", monospace;
+}
+
+.tactile-surface {
+  background: var(--grad-surface);
+  box-shadow: var(--shadow-tactile);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.tactile-surface:hover:not(:disabled) {
+  background: var(--grad-surface-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.5),
+    0 4px 6px -1px rgba(0, 0, 0, 0.4);
+}
+
+.tactile-surface:active:not(:disabled),
+.tactile-surface.active {
+  background: var(--grad-pressed);
+  box-shadow: var(--shadow-tactile-pressed);
+  transform: translateY(1px);
+  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tactile-surface:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+.tactile-primary {
+  background: var(--grad-primary);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tactile-primary:hover {
+  background: var(--grad-primary-hover);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.trench {
+  background: #09090b;
+  box-shadow: var(--shadow-trench);
+  border-radius: 999px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 10px;
+  border: 2px solid #18181b;
+}
+
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: #09090b;
+  border-radius: 999px;
+  box-shadow: var(--shadow-trench);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #52525b 0%, #27272a 100%);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: radial-gradient(circle at 30% 30%, #71717a 0%, #3f3f46 100%);
+  transform: scale(1.1);
+}
