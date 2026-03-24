@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback, ReactNode, useEffect } from "react";
+import React, { useState, useRef, useCallback, ReactNode, useEffect, useId } from "react";
 import { GripVertical, ChevronsUpDown } from "lucide-react";
 
 interface Position {
@@ -33,8 +33,14 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   const dragState = useRef({ initialX: 0, initialY: 0, offsetX: 0, offsetY: 0 });
   const contentRef = useRef<HTMLDivElement>(null);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedInsideRef = useRef<HTMLElement | null>(null);
 
   const [isOpen, setIsOpen] = useState(isInitiallyOpen);
+  const panelId = useId();
+  const titleId = `${panelId}-title`;
+  const contentId = `${panelId}-content`;
+  const instructionsId = `${panelId}-instructions`;
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -44,6 +50,32 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
     }, 100);
     return () => clearTimeout(timeout);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (panelRef.current?.contains(document.activeElement)) {
+        toggleButtonRef.current?.focus();
+      }
+      return;
+    }
+
+    const frame = requestAnimationFrame(() => {
+      const focusable = contentRef.current?.querySelector<HTMLElement>(
+        'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      );
+
+      if (focusable && document.activeElement === toggleButtonRef.current) {
+        focusable.focus();
+      } else if (
+        lastFocusedInsideRef.current &&
+        contentRef.current?.contains(lastFocusedInsideRef.current)
+      ) {
+        lastFocusedInsideRef.current.focus();
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen]);
 
   const handleMouseMove = useCallback((e: MouseEvent) => {
     if (!panelRef.current) return;
@@ -109,6 +141,69 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
     [handleMouseMove, handleMouseUp],
   );
 
+  const movePanelByKeyboard = useCallback((deltaX: number, deltaY: number) => {
+    if (!panelRef.current) {
+      return;
+    }
+
+    const rect = panelRef.current.getBoundingClientRect();
+    const nextX = Math.min(
+      Math.max(rect.left + deltaX, SNAP_MARGIN),
+      window.innerWidth - rect.width - SNAP_MARGIN,
+    );
+    const nextY = Math.min(
+      Math.max(rect.top + deltaY, SNAP_MARGIN),
+      window.innerHeight - rect.height - SNAP_MARGIN,
+    );
+
+    setPosition({ x: nextX, y: nextY });
+  }, []);
+
+  const handleHeaderKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      const step = e.shiftKey ? 24 : 12;
+
+      switch (e.key) {
+        case "ArrowLeft":
+          e.preventDefault();
+          movePanelByKeyboard(-step, 0);
+          break;
+        case "ArrowRight":
+          e.preventDefault();
+          movePanelByKeyboard(step, 0);
+          break;
+        case "ArrowUp":
+          e.preventDefault();
+          movePanelByKeyboard(0, -step);
+          break;
+        case "ArrowDown":
+          e.preventDefault();
+          movePanelByKeyboard(0, step);
+          break;
+        case "Enter":
+        case " ":
+          e.preventDefault();
+          setIsOpen((previous) => !previous);
+          break;
+        case "Escape":
+          if (isOpen) {
+            e.preventDefault();
+            setIsOpen(false);
+            toggleButtonRef.current?.focus();
+          }
+          break;
+      }
+    },
+    [isOpen, movePanelByKeyboard],
+  );
+
+  const handleTogglePanel = useCallback(() => {
+    if (contentRef.current?.contains(document.activeElement)) {
+      lastFocusedInsideRef.current = document.activeElement as HTMLElement;
+    }
+    setIsOpen((previous) => !previous);
+  }, []);
+
   const getStyle = (): React.CSSProperties => {
     if (isDragging) return {};
 
@@ -146,15 +241,26 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
   } as React.CSSProperties;
 
   return (
-    <div ref={panelRef} className={panelClasses} style={panelStyle}>
+    <div
+      ref={panelRef}
+      className={panelClasses}
+      style={panelStyle}
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby={titleId}
+      aria-describedby={instructionsId}
+    >
       <header
         className="
             flex items-center justify-between p-2 
             cursor-grab active:cursor-grabbing 
-            bg-gradient-to-b from-white/5 to-transparent
+          bg-[linear-gradient(to_bottom,rgba(255,255,255,0.05),transparent)]
             border-b border-black/40
         "
         onMouseDown={handleMouseDown}
+        onKeyDown={handleHeaderKeyDown}
+        tabIndex={0}
+        aria-describedby={instructionsId}
       >
         <div className="flex items-center gap-2 text-zinc-100 select-none pl-1">
           <GripVertical
@@ -162,22 +268,35 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
             className="text-zinc-600 group-hover:text-zinc-400 transition-colors"
           />
           <div className="text-indigo-400 drop-shadow-md">{icon}</div>
-          <h3 className="font-semibold text-[11px] uppercase tracking-wider text-zinc-300 drop-shadow-sm">
+          <h3
+            id={titleId}
+            className="font-semibold text-[11px] uppercase tracking-wider text-zinc-300 drop-shadow-sm"
+          >
             {title}
           </h3>
         </div>
+        <span id={instructionsId} className="sr-only">
+          Usa las flechas para mover el panel, Enter o espacio para expandir o colapsar, y Escape
+          para colapsarlo.
+        </span>
         <button
-          onClick={() => setIsOpen(!isOpen)}
+          ref={toggleButtonRef}
+          type="button"
+          onClick={handleTogglePanel}
           className="p-1 text-zinc-500 hover:text-zinc-200 hover:bg-white/10 rounded-md transition-colors"
-          aria-label={isOpen ? "Collapse Panel" : "Expand Panel"}
+          aria-label={isOpen ? `Collapse ${title}` : `Expand ${title}`}
+          aria-controls={contentId}
+          aria-expanded={isOpen}
         >
           <ChevronsUpDown size={14} />
         </button>
       </header>
       <div
+        id={contentId}
         ref={contentRef}
         className="overflow-hidden transition-[height] duration-300 ease-in-out bg-zinc-900/30"
         style={{ height: isOpen ? contentRef.current?.scrollHeight : 0 }}
+        aria-hidden={!isOpen}
       >
         <div className="p-4">{children}</div>
       </div>

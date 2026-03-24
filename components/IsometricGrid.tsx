@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { gsap } from "gsap";
 import type { GridParams, ViewState, CellLabel } from "../types";
+import { useRafThrottledCallback } from "../hooks/useRafThrottledCallback";
 
 type ActiveTool = "select" | "paint" | "text";
 
@@ -420,53 +421,168 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     }
   }, [props.activeTool]);
 
+  const updateDraggedElement = useRafThrottledCallback((clientX: number, clientY: number) => {
+    if (!dragState.current) {
+      return;
+    }
+
+    const { fromIso, toIso, TILE_WIDTH, TILE_HEIGHT } = projection;
+    const { element, type, id } = dragState.current;
+
+    const newGridPos = fromIso(clientX, clientY);
+    let gridX = Math.round(newGridPos.x);
+    let gridY = Math.round(newGridPos.y);
+
+    if (type === "label") {
+      dragState.current.finalGridPos = { x: gridX, y: gridY };
+      const p1 = toIso(gridX, gridY);
+      const p2 = toIso(gridX + 1, gridY);
+      const p3 = toIso(gridX + 1, gridY + 1);
+      const p4 = toIso(gridX, gridY + 1);
+      const centerX = (p1.x + p2.x + p3.x + p4.x) / 4;
+      const centerY = (p1.y + p2.y + p3.y + p4.y) / 4;
+
+      const originalLabel = props.labels.find((label) => label.id === id);
+      if (originalLabel) {
+        let angle = 0;
+        const rotationAngle =
+          TILE_WIDTH > 0 ? Math.atan(TILE_HEIGHT / TILE_WIDTH) * (180 / Math.PI) : 0;
+        if (originalLabel.orientation === "top-x") angle = rotationAngle;
+        if (originalLabel.orientation === "top-y") angle = -rotationAngle;
+        gsap.to(element, {
+          attr: { transform: `translate(${centerX}, ${centerY}) rotate(${angle})` },
+          duration: 0,
+          ease: "none",
+        });
+      }
+      return;
+    }
+
+    gridX = Math.max(0, Math.min(props.width - 1, gridX));
+    gridY = Math.max(0, Math.min(props.depth - 1, gridY));
+    dragState.current.finalGridPos = { x: gridX, y: gridY };
+    const top = [
+      toIso(gridX, gridY),
+      toIso(gridX + 1, gridY),
+      toIso(gridX + 1, gridY + 1),
+      toIso(gridX, gridY + 1),
+    ];
+    const d = `M ${top.map((point) => `${point.x} ${point.y}`).join(" L ")} Z`;
+    gsap.to(element, { attr: { d }, duration: 0, ease: "none" });
+  });
+
+  const updateContainerInteraction = useRafThrottledCallback((clientX: number, clientY: number) => {
+    if (panState.current.isPanning) {
+      viewStateRef.current.offset = {
+        x: clientX - panState.current.start.x,
+        y: clientY - panState.current.start.y,
+      };
+      gsap.set(viewGroupRef.current, {
+        attr: {
+          transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,
+        },
+      });
+      props.onViewChange?.({ ...viewStateRef.current });
+      return;
+    }
+
+    const { fromIso, toIso } = projection;
+    const gridPos = fromIso(clientX, clientY);
+    const gridX = Math.floor(gridPos.x);
+    const gridY = Math.floor(gridPos.y);
+
+    if (props.activeTool === "paint" || props.activeTool === "text") {
+      const top = [
+        toIso(gridX, gridY),
+        toIso(gridX + 1, gridY),
+        toIso(gridX + 1, gridY + 1),
+        toIso(gridX, gridY + 1),
+      ];
+      const d = `M ${top.map((point) => `${point.x} ${point.y}`).join(" L ")} Z`;
+
+      const previewPath = previewGroupRef.current?.children[0];
+      if (previewPath) {
+        if (props.activeTool === "paint") {
+          gsap.set(previewPath, {
+            attr: {
+              d,
+              fill: props.paintColor,
+              opacity: 0.5,
+              stroke: "white",
+              strokeWidth: 2 / viewStateRef.current.zoom,
+              visibility: "visible",
+            },
+          });
+        } else {
+          gsap.set(previewPath, {
+            attr: {
+              d,
+              fill: "none",
+              stroke: "#a1a1aa",
+              strokeDasharray: "4",
+              strokeWidth: 1.5 / viewStateRef.current.zoom,
+              opacity: 1,
+              visibility: "visible",
+            },
+          });
+        }
+      }
+    } else {
+      const previewPath = previewGroupRef.current?.children[0];
+      if (previewPath) {
+        gsap.set(previewPath, { attr: { visibility: "hidden" } });
+      }
+    }
+
+    if (props.activeTool === "paint" && paintState.current.isPainting) {
+      const cellKey = `${gridX},${gridY}`;
+      if (paintState.current.lastPainted !== cellKey) {
+        paintState.current.lastPainted = cellKey;
+        props.onGridInteraction(gridX, gridY, "drag");
+      }
+    }
+  });
+
+  const updateWheelZoom = useRafThrottledCallback(
+    (clientX: number, clientY: number, deltaY: number) => {
+      const container = containerRef.current;
+      if (!container) {
+        return;
+      }
+
+      const rect = container.getBoundingClientRect();
+      const mouseX = clientX - rect.left;
+      const mouseY = clientY - rect.top;
+
+      const zoomFactor = 1.1;
+      const nextZoom =
+        deltaY < 0
+          ? viewStateRef.current.zoom * zoomFactor
+          : viewStateRef.current.zoom / zoomFactor;
+      const clampedZoom = Math.min(Math.max(nextZoom, 0.1), 10);
+      const zoomRatio = clampedZoom / viewStateRef.current.zoom;
+
+      const newOffsetX = mouseX - (mouseX - viewStateRef.current.offset.x) * zoomRatio;
+      const newOffsetY = mouseY - (mouseY - viewStateRef.current.offset.y) * zoomRatio;
+
+      viewStateRef.current = { zoom: clampedZoom, offset: { x: newOffsetX, y: newOffsetY } };
+
+      gsap.to(viewGroupRef.current, {
+        duration: 0.1,
+        ease: "power2.out",
+        overwrite: "auto",
+        attr: { transform: `translate(${newOffsetX}, ${newOffsetY}) scale(${clampedZoom})` },
+      });
+
+      props.onViewChange?.({ ...viewStateRef.current });
+    },
+  );
+
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      // 1. Handle Selection Drag
       if (dragState.current) {
         dragState.current.moved = true;
-        const { fromIso, toIso, TILE_WIDTH, TILE_HEIGHT } = projection;
-        const { element, type, id } = dragState.current;
-
-        const newGridPos = fromIso(e.clientX, e.clientY);
-        let gridX = Math.round(newGridPos.x);
-        let gridY = Math.round(newGridPos.y);
-
-        if (type === "label") {
-          dragState.current.finalGridPos = { x: gridX, y: gridY };
-          const p1 = toIso(gridX, gridY);
-          const p2 = toIso(gridX + 1, gridY);
-          const p3 = toIso(gridX + 1, gridY + 1);
-          const p4 = toIso(gridX, gridY + 1);
-          const centerX = (p1.x + p2.x + p3.x + p4.x) / 4;
-          const centerY = (p1.y + p2.y + p3.y + p4.y) / 4;
-
-          const originalLabel = props.labels.find((l) => l.id === id);
-          if (originalLabel) {
-            let angle = 0;
-            const rotationAngle =
-              TILE_WIDTH > 0 ? Math.atan(TILE_HEIGHT / TILE_WIDTH) * (180 / Math.PI) : 0;
-            if (originalLabel.orientation === "top-x") angle = rotationAngle;
-            if (originalLabel.orientation === "top-y") angle = -rotationAngle;
-            gsap.to(element, {
-              attr: { transform: `translate(${centerX}, ${centerY}) rotate(${angle})` },
-              duration: 0,
-              ease: "none",
-            });
-          }
-        } else if (type === "cell") {
-          gridX = Math.max(0, Math.min(props.width - 1, gridX));
-          gridY = Math.max(0, Math.min(props.depth - 1, gridY));
-          dragState.current.finalGridPos = { x: gridX, y: gridY };
-          const top = [
-            toIso(gridX, gridY),
-            toIso(gridX + 1, gridY),
-            toIso(gridX + 1, gridY + 1),
-            toIso(gridX, gridY + 1),
-          ];
-          const d = `M ${top.map((p) => `${p.x} ${p.y}`).join(" L ")} Z`;
-          gsap.to(element, { attr: { d }, duration: 0, ease: "none" });
-        }
+        updateDraggedElement(e.clientX, e.clientY);
       }
     };
 
@@ -514,82 +630,13 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
     };
-  }, [projection, props, getCursor]);
+  }, [getCursor, props, updateDraggedElement]);
 
   const handleContainerMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      // Panning
-      if (panState.current.isPanning) {
-        viewStateRef.current.offset = {
-          x: e.clientX - panState.current.start.x,
-          y: e.clientY - panState.current.start.y,
-        };
-        gsap.set(viewGroupRef.current, {
-          attr: {
-            transform: `translate(${viewStateRef.current.offset.x}, ${viewStateRef.current.offset.y}) scale(${viewStateRef.current.zoom})`,
-          },
-        });
-        if (props.onViewChange) props.onViewChange({ ...viewStateRef.current });
-        return;
-      }
-
-      const { fromIso, toIso } = projection;
-      const gridPos = fromIso(e.clientX, e.clientY);
-      const gridX = Math.floor(gridPos.x);
-      const gridY = Math.floor(gridPos.y);
-
-      // Preview cursor
-      if (props.activeTool === "paint" || props.activeTool === "text") {
-        const top = [
-          toIso(gridX, gridY),
-          toIso(gridX + 1, gridY),
-          toIso(gridX + 1, gridY + 1),
-          toIso(gridX, gridY + 1),
-        ];
-        const d = `M ${top.map((p) => `${p.x} ${p.y}`).join(" L ")} Z`;
-
-        let attrs = {};
-        if (props.activeTool === "paint") {
-          attrs = {
-            d,
-            fill: props.paintColor,
-            opacity: 0.5,
-            stroke: "white",
-            strokeWidth: 2 / viewStateRef.current.zoom,
-            visibility: "visible",
-          };
-        } else {
-          attrs = {
-            d,
-            fill: "none",
-            stroke: "#a1a1aa",
-            "stroke-dasharray": "4",
-            "stroke-width": 1.5 / viewStateRef.current.zoom,
-            opacity: 1,
-            visibility: "visible",
-          };
-        }
-        const previewPath = previewGroupRef.current?.children[0];
-        if (previewPath) {
-          gsap.set(previewPath, { attr: attrs });
-        }
-      } else {
-        const previewPath = previewGroupRef.current?.children[0];
-        if (previewPath) {
-          gsap.set(previewPath, { attr: { visibility: "hidden" } });
-        }
-      }
-
-      // Drag Painting
-      if (props.activeTool === "paint" && paintState.current.isPainting) {
-        const cellKey = `${gridX},${gridY}`;
-        if (paintState.current.lastPainted !== cellKey) {
-          paintState.current.lastPainted = cellKey;
-          props.onGridInteraction(gridX, gridY, "drag");
-        }
-      }
+      updateContainerInteraction(e.clientX, e.clientY);
     },
-    [projection, props.activeTool, props.paintColor],
+    [updateContainerInteraction],
   );
 
   const handleContainerMouseLeave = useCallback(() => {
@@ -649,33 +696,9 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   const handleWheel = useCallback(
     (e: React.WheelEvent<HTMLDivElement>) => {
       e.preventDefault();
-      const rect = containerRef.current!.getBoundingClientRect();
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
-
-      const zoomFactor = 1.1;
-      const newZoom =
-        e.deltaY < 0
-          ? viewStateRef.current.zoom * zoomFactor
-          : viewStateRef.current.zoom / zoomFactor;
-      const clampedZoom = Math.min(Math.max(newZoom, 0.1), 10); // Limit zoom
-      const zoomRatio = clampedZoom / viewStateRef.current.zoom;
-
-      const newOffsetX = mouseX - (mouseX - viewStateRef.current.offset.x) * zoomRatio;
-      const newOffsetY = mouseY - (mouseY - viewStateRef.current.offset.y) * zoomRatio;
-
-      viewStateRef.current = { zoom: clampedZoom, offset: { x: newOffsetX, y: newOffsetY } };
-
-      gsap.to(viewGroupRef.current, {
-        duration: 0.1,
-        ease: "power2.out",
-        overwrite: "auto",
-        attr: { transform: `translate(${newOffsetX}, ${newOffsetY}) scale(${clampedZoom})` },
-      });
-
-      if (props.onViewChange) props.onViewChange({ ...viewStateRef.current });
+      updateWheelZoom(e.clientX, e.clientY, e.deltaY);
     },
-    [props.onViewChange],
+    [updateWheelZoom],
   );
 
   useEffect(() => {
@@ -724,6 +747,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     <div
       ref={containerRef}
       className="w-full h-full overflow-hidden relative"
+      aria-label="Isometric grid canvas"
       onMouseDown={handlePanMouseDown}
       onMouseMove={handleContainerMouseMove}
       onMouseUp={handlePanMouseUp}
@@ -771,6 +795,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
                 <path
                   key={cell.id}
                   data-id={cell.id}
+                  aria-label={`Colored cell ${cell.x},${cell.y}`}
                   onMouseDown={(e) => {
                     e.stopPropagation();
                     handleDragMouseDown("cell", cell.id, e);
@@ -801,6 +826,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
                 <g
                   key={label.id}
                   data-id={label.id}
+                  aria-label={`Label ${label.text}`}
                   onMouseDown={(e) => {
                     e.stopPropagation();
                     handleDragMouseDown("label", label.id, e);

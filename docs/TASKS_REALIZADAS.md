@@ -28,6 +28,11 @@
   - `useGridView`
   - `useKeyboardToolShortcuts`
 - Endurecimiento de importación JSON mediante schema validation con `zod`.
+- Throttling con `requestAnimationFrame` integrado en interacciones intensivas de `IsometricGrid`.
+- Mejora de accesibilidad en `FloatingPanel`:
+  - foco más predecible al expandir/colapsar
+  - `aria-*` para contenido/control
+  - movimiento del panel con teclado
 
 ## Testing
 
@@ -36,10 +41,12 @@
   - `useDebouncedCallback`
   - utilitario `isTypingTarget`
   - `gridState` (sanitización y validación estructural)
+  - `IsometricGrid` (paint drag, zoom wheel, commit de drag)
+  - `FloatingPanel` (teclado, expansión y foco)
 
 ## Validación reciente
 
 - `bun run format` ✅
 - `bun run check` ✅
 - `bun run build` ✅
-- Cobertura actual reportada por Vitest: 11 tests aprobados.
+- Cobertura actual reportada por Vitest: 16 tests aprobados.
