@@ -23,6 +23,11 @@
 - Corrección de sincronización de zoom/pan entre controles y canvas.
 - Movimientos drag de celdas/labels ahora preservan historial undo/redo.
 - Corrección de mutación accidental por `sort` directo sobre props.
+- Refactor principal de `App.tsx` usando hooks de dominio:
+  - `useGridEditorState`
+  - `useGridView`
+  - `useKeyboardToolShortcuts`
+- Endurecimiento de importación JSON mediante schema validation con `zod`.
 
 ## Testing
 
@@ -30,3 +35,11 @@
   - `useHistory`
   - `useDebouncedCallback`
   - utilitario `isTypingTarget`
+  - `gridState` (sanitización y validación estructural)
+
+## Validación reciente
+
+- `bun run format` ✅
+- `bun run check` ✅
+- `bun run build` ✅
+- Cobertura actual reportada por Vitest: 11 tests aprobados.
