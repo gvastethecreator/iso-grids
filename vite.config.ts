@@ -1,8 +1,8 @@
 /// <reference types="vitest/config" />
 
+import react from "@vitejs/plugin-react";
 import path from "node:path";
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
@@ -17,7 +17,7 @@ export default defineConfig({
   },
   build: {
     target: "baseline-widely-available",
-    sourcemap: true,
+    sourcemap: false,
     rolldownOptions: {
       treeshake: true,
     },
