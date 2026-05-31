@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "⚡ dev",
+      "label": "🚀 Dev",
       "type": "shell",
       "command": "bun",
       "args": ["run", "dev"],
@@ -11,7 +11,7 @@
       "problemMatcher": []
     },
     {
-      "label": "🏗️ build",
+      "label": "🏗️ Build",
       "type": "shell",
       "command": "bun",
       "args": ["run", "build"],
@@ -19,7 +19,15 @@
       "problemMatcher": []
     },
     {
-      "label": "🔍 lint",
+      "label": "✅ Check",
+      "type": "shell",
+      "command": "bun",
+      "args": ["run", "check"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "🧹 Lint",
       "type": "shell",
       "command": "bun",
       "args": ["run", "lint"],
@@ -27,18 +35,10 @@
       "problemMatcher": []
     },
     {
-      "label": "🧪 test",
+      "label": "🧪 Test",
       "type": "shell",
       "command": "bun",
       "args": ["run", "test"],
-      "group": "test",
-      "problemMatcher": []
-    },
-    {
-      "label": "✅ check",
-      "type": "shell",
-      "command": "bun",
-      "args": ["run", "check"],
       "group": "test",
       "problemMatcher": []
     }
