@@ -7,7 +7,7 @@
 - **Rolldown (vía Vite 8)** como bundler base.
 - **OXC** (`oxlint` + `oxfmt`) para lint y formato.
 - **Vitest** para pruebas unitarias y cobertura.
-- **Bun** como package manager y runtime de scripts.
+- **pnpm** como package manager y **Node.js** como runtime de scripts.
 
 ## Estructura actual
 

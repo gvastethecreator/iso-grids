@@ -4,7 +4,7 @@
     {
       "label": "🚀 Dev",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "dev"],
       "isBackground": true,
       "group": "build",
@@ -13,7 +13,7 @@
     {
       "label": "🏗️ Build",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "build"],
       "group": "build",
       "problemMatcher": []
@@ -21,7 +21,7 @@
     {
       "label": "✅ Check",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "check"],
       "group": "test",
       "problemMatcher": []
@@ -29,7 +29,7 @@
     {
       "label": "🧹 Lint",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "lint"],
       "group": "test",
       "problemMatcher": []
@@ -37,7 +37,7 @@
     {
       "label": "🧪 Test",
       "type": "shell",
-      "command": "bun",
+      "command": "pnpm",
       "args": ["run", "test"],
       "group": "test",
       "problemMatcher": []

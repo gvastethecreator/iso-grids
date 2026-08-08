@@ -1,5 +1,7 @@
 # Tareas realizadas
 
+> Las referencias a Bun registran la sesión original. El flujo vigente usa pnpm desde 2026-08-08.
+
 ## Infraestructura y toolchain
 
 - Migración de scripts a **Bun**.

@@ -5,7 +5,7 @@ Herramienta interactiva para crear, editar y exportar grillas isométricas con f
 ## Stack
 
 - **React 19 + TypeScript**
-- **Bun** (package manager/runtime)
+- **pnpm** (package manager) + **Node.js** (runtime)
 - **Vite 8** + **Rolldown**
 - **Vite+** (scripts `vp:*` disponibles)
 - **OXC** (`oxlint` + `oxfmt`)
@@ -15,19 +15,19 @@ Herramienta interactiva para crear, editar y exportar grillas isométricas con f
 
 ## Scripts
 
-- `bun run dev`
-- `bun run build`
-- `bun run lint`
-- `bun run format`
-- `bun run test`
-- `bun run check`
+- `pnpm run dev`
+- `pnpm run build`
+- `pnpm run lint`
+- `pnpm run format`
+- `pnpm run test`
+- `pnpm run check`
 
 > Los scripts `build`, `lint`, `test`, `check`, etc. generan logs automáticos en `logs/`.
 
 ## Uso rápido
 
-1. Instalar dependencias con Bun.
-2. Levantar `bun run dev`.
+1. Instalar dependencias con `pnpm install`.
+2. Levantar `pnpm run dev`.
 3. Usar herramientas:
    - `V`: Select
    - `B`: Paint

@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- Bun >= 1.2
+- pnpm >= 11.20
 - Node >= 20.19
 
 ## Flujo local
@@ -13,11 +13,11 @@
 
 ## Scripts principales
 
-- `bun run dev`
-- `bun run build`
-- `bun run lint`
-- `bun run test`
-- `bun run check`
+- `pnpm run dev`
+- `pnpm run build`
+- `pnpm run lint`
+- `pnpm run test`
+- `pnpm run check`
 
 ## Logs
 

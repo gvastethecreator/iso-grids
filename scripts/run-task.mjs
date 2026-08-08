@@ -5,7 +5,7 @@ import path from "node:path";
 const [, , taskNameArg, commandArg] = process.argv;
 
 if (!taskNameArg || !commandArg) {
-  console.error('Uso: bun run scripts/run-task.mjs <task-name> "<command>"');
+  console.error('Uso: node scripts/run-task.mjs <task-name> "<command>"');
   process.exit(1);
 }
 

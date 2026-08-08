@@ -1,0 +1,697 @@
+{
+  "generated_at": "2026-08-08T11:55:19Z",
+  "generated_from_commit": "dbd565c7798d55836a22b7718a4a79a3116eca6a",
+  "scope": [
+    "."
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "path": "App.tsx",
+      "role": "Owns the tracked files for the App module.",
+      "type": "module",
+      "boundary": "App",
+      "entrypoints": [
+        "App.tsx:App"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "App"
+          }
+        ]
+      }
+    },
+    {
+      "id": "components",
+      "path": "components",
+      "role": "Owns the tracked files for the components module.",
+      "type": "interface",
+      "boundary": "Components",
+      "entrypoints": [
+        "components/Controls.tsx:ControlProps"
+      ],
+      "tests": [
+        "tests/FloatingPanel.test.tsx",
+        "tests/IsometricGrid.test.tsx"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "components/Controls.tsx",
+            "symbol": "ControlProps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "external-dependencies",
+      "path": "App.tsx",
+      "role": "Represents external packages referenced by tracked source files.",
+      "type": "external",
+      "boundary": "External",
+      "entrypoints": [
+        "App.tsx:react"
+      ],
+      "tests": [],
+      "constraints": [
+        "Only dependencies with literal tracked-source references appear here."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "react"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hooks",
+      "path": "hooks",
+      "role": "Owns the tracked files for the hooks module.",
+      "type": "module",
+      "boundary": "Hooks",
+      "entrypoints": [
+        "hooks/useDebouncedCallback.ts:useDebouncedCallback"
+      ],
+      "tests": [
+        "tests/useDebouncedCallback.test.ts",
+        "tests/useHistory.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "hooks/useDebouncedCallback.ts",
+            "symbol": "useDebouncedCallback"
+          }
+        ]
+      }
+    },
+    {
+      "id": "index",
+      "path": "index.css",
+      "role": "Owns the tracked files for the index module.",
+      "type": "module",
+      "boundary": "Index",
+      "entrypoints": [
+        "index.css:@import \"tailwindcss\";"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "index.css",
+            "symbol": "@import \"tailwindcss\";"
+          }
+        ]
+      }
+    },
+    {
+      "id": "postcss-config",
+      "path": "postcss.config.mjs",
+      "role": "Owns the tracked files for the postcss.config module.",
+      "type": "module",
+      "boundary": "Postcss.Config",
+      "entrypoints": [
+        "postcss.config.mjs:export default {"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "postcss.config.mjs",
+            "symbol": "export default {"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repository",
+      "path": "README.md",
+      "role": "Owns the tracked files for the repository module.",
+      "type": "module",
+      "boundary": "Repository",
+      "entrypoints": [
+        "README.md:ISO Grid"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "README.md",
+            "symbol": "ISO Grid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scripts",
+      "path": "scripts",
+      "role": "Owns the tracked files for the scripts module.",
+      "type": "service",
+      "boundary": "Scripts",
+      "entrypoints": [
+        "scripts/run-task.mjs:safeTaskName"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "scripts/run-task.mjs",
+            "symbol": "safeTaskName"
+          }
+        ]
+      }
+    },
+    {
+      "id": "types",
+      "path": "types.ts",
+      "role": "Owns the tracked files for the types module.",
+      "type": "module",
+      "boundary": "Types",
+      "entrypoints": [
+        "types.ts:LabelOrientation"
+      ],
+      "tests": [
+        "tests/IsometricGrid.test.tsx"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "types.ts",
+            "symbol": "LabelOrientation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "utils",
+      "path": "utils",
+      "role": "Owns the tracked files for the utils module.",
+      "type": "module",
+      "boundary": "Utils",
+      "entrypoints": [
+        "utils/dom.ts:isTypingTarget"
+      ],
+      "tests": [
+        "tests/IsometricGrid.test.tsx",
+        "tests/dom-utils.test.ts",
+        "tests/gridState.test.ts"
+      ],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "utils/dom.ts",
+            "symbol": "isTypingTarget"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vite-config",
+      "path": "vite.config.ts",
+      "role": "Owns the tracked files for the vite.config module.",
+      "type": "module",
+      "boundary": "Vite.Config",
+      "entrypoints": [
+        "vite.config.ts:/// <reference types=\"vitest/config\" />"
+      ],
+      "tests": [],
+      "constraints": [
+        "This baseline uses tracked source and explicit dependency references only."
+      ],
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "vite.config.ts",
+            "symbol": "/// <reference types=\"vitest/config\" />"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "components",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "./components/Controls"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/Header"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/IsometricGrid"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/panels/ExportMenu"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/panels/FloatingPanel"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/panels/GridSettingsPanel"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/panels/StylingPanel"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./components/panels/ToolsPanel"
+          }
+        ]
+      }
+    },
+    {
+      "from": "app",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "lucide-react"
+          }
+        ]
+      }
+    },
+    {
+      "from": "app",
+      "to": "hooks",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "./hooks/useGridEditorState"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./hooks/useGridView"
+          },
+          {
+            "path": "App.tsx",
+            "symbol": "./hooks/useKeyboardToolShortcuts"
+          }
+        ]
+      }
+    },
+    {
+      "from": "app",
+      "to": "types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "App.tsx",
+            "symbol": "./types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "components",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "components/Controls.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "components/Controls.tsx",
+            "symbol": "lucide-react"
+          },
+          {
+            "path": "components/Controls.tsx",
+            "symbol": "react-color"
+          },
+          {
+            "path": "components/Header.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "components/Header.tsx",
+            "symbol": "lucide-react"
+          },
+          {
+            "path": "components/IsometricGrid.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "components/IsometricGrid.tsx",
+            "symbol": "gsap"
+          },
+          {
+            "path": "components/ZoomControls.tsx",
+            "symbol": "react"
+          }
+        ]
+      }
+    },
+    {
+      "from": "components",
+      "to": "hooks",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "components/IsometricGrid.tsx",
+            "symbol": "../hooks/useRafThrottledCallback"
+          }
+        ]
+      }
+    },
+    {
+      "from": "components",
+      "to": "types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "components/IsometricGrid.tsx",
+            "symbol": "../types"
+          },
+          {
+            "path": "components/panels/GridSettingsPanel.tsx",
+            "symbol": "../../types"
+          },
+          {
+            "path": "components/panels/StylingPanel.tsx",
+            "symbol": "../../types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "hooks",
+      "to": "components",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "hooks/useKeyboardToolShortcuts.ts",
+            "symbol": "../components/panels/ToolsPanel"
+          }
+        ]
+      }
+    },
+    {
+      "from": "hooks",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "hooks/useDebouncedCallback.ts",
+            "symbol": "react"
+          },
+          {
+            "path": "hooks/useGridEditorState.ts",
+            "symbol": "react"
+          },
+          {
+            "path": "hooks/useGridView.ts",
+            "symbol": "react"
+          },
+          {
+            "path": "hooks/useHistory.ts",
+            "symbol": "react"
+          },
+          {
+            "path": "hooks/useKeyboardToolShortcuts.ts",
+            "symbol": "react"
+          },
+          {
+            "path": "hooks/useRafThrottledCallback.ts",
+            "symbol": "react"
+          }
+        ]
+      }
+    },
+    {
+      "from": "hooks",
+      "to": "types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "hooks/useGridEditorState.ts",
+            "symbol": "../types"
+          },
+          {
+            "path": "hooks/useGridView.ts",
+            "symbol": "../types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "hooks",
+      "to": "utils",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "hooks/useGridEditorState.ts",
+            "symbol": "../utils/gridState"
+          },
+          {
+            "path": "hooks/useKeyboardToolShortcuts.ts",
+            "symbol": "../utils/dom"
+          }
+        ]
+      }
+    },
+    {
+      "from": "index",
+      "to": "app",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "index.tsx",
+            "symbol": "./App"
+          }
+        ]
+      }
+    },
+    {
+      "from": "index",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "index.html",
+            "symbol": "https://fonts.googleapis.com"
+          },
+          {
+            "path": "index.html",
+            "symbol": "https://fonts.gstatic.com"
+          },
+          {
+            "path": "index.html",
+            "symbol": "https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Inter:wght@300;400;500;600;700&display=swap"
+          },
+          {
+            "path": "index.tsx",
+            "symbol": "react"
+          },
+          {
+            "path": "index.tsx",
+            "symbol": "react-dom/client"
+          }
+        ]
+      }
+    },
+    {
+      "from": "repository",
+      "to": "scripts",
+      "type": "calls",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "package.json",
+            "symbol": "scripts/run-task.mjs"
+          }
+        ]
+      }
+    },
+    {
+      "from": "utils",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "utils/gridState.ts",
+            "symbol": "zod"
+          }
+        ]
+      }
+    },
+    {
+      "from": "utils",
+      "to": "types",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "utils/gridState.ts",
+            "symbol": "../types"
+          }
+        ]
+      }
+    },
+    {
+      "from": "vite-config",
+      "to": "external-dependencies",
+      "type": "imports",
+      "evidence": {
+        "status": "verified",
+        "locations": [
+          {
+            "path": "vite.config.ts",
+            "symbol": "@vitejs/plugin-react"
+          },
+          {
+            "path": "vite.config.ts",
+            "symbol": "vite"
+          }
+        ]
+      }
+    }
+  ],
+  "flows": [
+    {
+      "trigger": "Tracked reference index.tsx:./App",
+      "steps": [
+        "index",
+        "app",
+        "components",
+        "hooks",
+        "utils",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 5 step(s)."
+    },
+    {
+      "trigger": "Tracked reference index.tsx:./App to types",
+      "steps": [
+        "index",
+        "app",
+        "components",
+        "hooks",
+        "utils",
+        "types"
+      ],
+      "outcome": "The verified dependency path reaches types through 5 step(s)."
+    },
+    {
+      "trigger": "Tracked reference App.tsx:./components/Controls",
+      "steps": [
+        "app",
+        "components",
+        "hooks",
+        "utils",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
+    },
+    {
+      "trigger": "Tracked reference App.tsx:./components/Controls to types",
+      "steps": [
+        "app",
+        "components",
+        "hooks",
+        "utils",
+        "types"
+      ],
+      "outcome": "The verified dependency path reaches types through 4 step(s)."
+    },
+    {
+      "trigger": "Tracked reference index.tsx:./App to external-dependencies",
+      "steps": [
+        "index",
+        "app",
+        "components",
+        "hooks",
+        "external-dependencies"
+      ],
+      "outcome": "The verified dependency path reaches external-dependencies through 4 step(s)."
+    }
+  ]
+}

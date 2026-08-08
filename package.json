@@ -4,17 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bunx vite",
-    "build": "bun run scripts/run-task.mjs build \"bunx vite build\"",
-    "preview": "bunx vite preview",
-    "typecheck": "bun run scripts/run-task.mjs typecheck \"bunx tsc --noEmit\"",
-    "lint": "bun run scripts/run-task.mjs lint \"bunx oxlint . --deny-warnings\"",
-    "lint:fix": "bun run scripts/run-task.mjs lint-fix \"bunx oxlint . --fix\"",
-    "format": "bun run scripts/run-task.mjs format \"bunx oxfmt --write .\"",
-    "format:check": "bun run scripts/run-task.mjs format-check \"bunx oxfmt --check .\"",
-    "test": "bun run scripts/run-task.mjs test \"bunx vitest run --coverage\"",
-    "test:watch": "bunx vitest",
-    "check": "bun run scripts/run-task.mjs check \"bunx oxfmt --check . && bunx oxlint . --deny-warnings && bunx tsc --noEmit && bunx vitest run --coverage\"",
+    "dev": "vite",
+    "build": "node scripts/run-task.mjs build \"vite build\"",
+    "preview": "vite preview",
+    "typecheck": "node scripts/run-task.mjs typecheck \"tsc --noEmit\"",
+    "lint": "node scripts/run-task.mjs lint \"oxlint . --deny-warnings\"",
+    "lint:fix": "node scripts/run-task.mjs lint-fix \"oxlint . --fix\"",
+    "format": "node scripts/run-task.mjs format \"oxfmt --write .\"",
+    "format:check": "node scripts/run-task.mjs format-check \"oxfmt --check .\"",
+    "test": "node scripts/run-task.mjs test \"vitest run --coverage\"",
+    "test:watch": "vitest",
+    "check": "node scripts/run-task.mjs check \"oxfmt --check . && oxlint . --deny-warnings && tsc --noEmit && vitest run --coverage\"",
     "vp:check": "vp check",
     "vp:test": "vp test",
     "vp:build": "vp build"
@@ -48,8 +48,8 @@
     "vitest": "^4.1.7"
   },
   "engines": {
-    "bun": ">=1.2.0",
-    "node": ">=20.19.0"
+    "node": ">=20.19.0",
+    "pnpm": ">=11.20.0"
   },
-  "packageManager": "bun@1.2.10"
+  "packageManager": "pnpm@11.20.0"
 }
