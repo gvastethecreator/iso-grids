@@ -72,6 +72,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
       title="Grid Layout"
       icon={<Grid3x3 size={15} />}
       initialPosition={{ x: 24, y: 80 }}
+      collapseOnSmallScreens
     >
       <CollapsibleSection
         icon={<Square size={12} className="text-zinc-500" />}

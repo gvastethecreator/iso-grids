@@ -14,6 +14,7 @@ interface FloatingPanelProps {
   children: ReactNode;
   initialPosition: Position;
   isInitiallyOpen?: boolean;
+  collapseOnSmallScreens?: boolean;
   width?: string;
 }
 
@@ -26,6 +27,7 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
   children,
   initialPosition,
   isInitiallyOpen = true,
+  collapseOnSmallScreens = false,
   width,
 }) => {
   const [position, setPosition] = useState<Position>(initialPosition);
@@ -36,7 +38,15 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const lastFocusedInsideRef = useRef<HTMLElement | null>(null);
 
-  const [isOpen, setIsOpen] = useState(isInitiallyOpen);
+  const [isOpen, setIsOpen] = useState(
+    () =>
+      isInitiallyOpen &&
+      !(
+        collapseOnSmallScreens &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(max-width: 640px)").matches
+      ),
+  );
   const panelId = useId();
   const titleId = `${panelId}-title`;
   const contentId = `${panelId}-content`;
@@ -118,7 +128,7 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
-      if ((e.target as HTMLElement).closest("button, input, select, .react-color")) return;
+      if ((e.target as HTMLElement).closest("button, input, select")) return;
 
       e.preventDefault();
       setIsDragging(true);

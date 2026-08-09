@@ -2,10 +2,13 @@
 
 import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { defineConfig } from "vite";
+import { defineConfig, type UserConfig } from "vite";
 
-export default defineConfig({
+const config: UserConfig & { fmt: { ignorePatterns: string[] } } = {
   plugins: [react()],
+  fmt: {
+    ignorePatterns: ["docs/codemap/codemap.html", "docs/codemap/codemap.json"],
+  },
   server: {
     port: 3000,
     host: true,
@@ -34,4 +37,6 @@ export default defineConfig({
       exclude: ["tests/**", "node_modules/**"],
     },
   },
-});
+};
+
+export default defineConfig(config);

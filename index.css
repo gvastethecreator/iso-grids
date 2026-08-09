@@ -37,6 +37,24 @@ body {
   background-image: radial-gradient(circle at center, #18181b 0%, #000000 100%);
 }
 
+.native-color-input {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.native-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.native-color-input::-webkit-color-swatch,
+.native-color-input::-moz-color-swatch {
+  border: 0;
+}
+
 .font-sans {
   font-family: "Inter", sans-serif;
 }

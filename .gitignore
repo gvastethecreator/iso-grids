@@ -1,5 +1,5 @@
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,10 +7,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-coverage
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.cache/
+.local/
+.scratch/
+test-results/
+*.tsbuildinfo
 *.local
 
 # Editor directories and files
@@ -28,4 +34,3 @@ coverage
 # Env files
 .env
 .env.*
-!.env.example

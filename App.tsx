@@ -15,6 +15,10 @@ import { useGridView } from "./hooks/useGridView";
 import { useKeyboardToolShortcuts } from "./hooks/useKeyboardToolShortcuts";
 import type { CellLabel, LabelOrientation } from "./types";
 
+const scheduleObjectUrlRevoke = (url: string) => {
+  window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+};
+
 const App: React.FC = () => {
   const {
     gridParams,
@@ -173,7 +177,7 @@ const App: React.FC = () => {
       clonedSvgElement.querySelector(selector)?.remove();
     }
 
-    const container = gridContainerRef.current?.querySelector("#grid-aspect-container");
+    const container = gridContainerRef.current;
     if (!container) {
       return null;
     }
@@ -203,13 +207,13 @@ const App: React.FC = () => {
 
       if (format === "svg") {
         triggerDownload(url, "isometric-grid.svg");
-        URL.revokeObjectURL(url);
+        scheduleObjectUrlRevoke(url);
         return;
       }
 
       const image = new Image();
       image.onload = () => {
-        const container = gridContainerRef.current?.querySelector("#grid-aspect-container");
+        const container = gridContainerRef.current;
         if (!container) {
           URL.revokeObjectURL(url);
           return;
@@ -240,7 +244,7 @@ const App: React.FC = () => {
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     triggerDownload(url, "isometric-grid-state.json");
-    URL.revokeObjectURL(url);
+    scheduleObjectUrlRevoke(url);
   }, [gridParams, triggerDownload]);
 
   const handleLoadJson = useCallback(

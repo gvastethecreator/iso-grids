@@ -1,41 +1,37 @@
-# Guía de uso
+# Guía de uso y desarrollo
 
-## Requisitos
+## Preparación
 
-- pnpm >= 11.20
-- Node >= 20.19
+```bash
+pnpm install --frozen-lockfile
+pnpm run dev
+```
 
-## Flujo local
+Requisitos: pnpm 11.21+ y Node `^22.22.2`, `^24.15.0` o `>=26`.
 
-1. Instalar dependencias.
-2. Levantar dev server.
-3. Ejecutar validaciones (`format`, `lint`, `test`, `check`).
+## Editor
 
-## Scripts principales
+- `V`: seleccionar, mover celdas/etiquetas y desplazar la vista.
+- `B`: pintar celdas con el color activo.
+- `T`: crear etiquetas.
+- `Ctrl+Z` / `Ctrl+Shift+Z`: deshacer / rehacer.
+- Rueda: zoom centrado en el puntero.
+- Menú inferior derecho: exportar SVG/PNG o guardar/cargar JSON.
 
-- `pnpm run dev`
-- `pnpm run build`
-- `pnpm run lint`
-- `pnpm run test`
-- `pnpm run check`
+Los encabezados de panel aceptan flechas para mover, `Enter`/espacio para abrir o cerrar y `Escape` para cerrar.
+En pantallas de hasta 640 px los paneles inician colapsados para dejar visible la grilla.
 
-## Logs
+## Gates
 
-Cada ejecución de scripts críticos genera un archivo en `logs/` con:
+```bash
+pnpm run check
+pnpm run build
+pnpm run deps:outdated
+pnpm run deps:audit
+```
 
-- comando ejecutado,
-- timestamp,
-- salida completa,
-- código de salida.
-
-Esto facilita depuración y trazabilidad en CI/local.
+`check` ejecuta formato, lint, TypeScript 7 y 17 pruebas con cobertura. Los comandos no crean logs permanentes.
 
 ## Tareas de VS Code
 
-Se proveen tareas con nombres cortos y emoji:
-
-- `⚡ dev`
-- `🏗️ build`
-- `🔍 lint`
-- `🧪 test`
-- `✅ check`
+`🚀 dev`, `👀 preview`, `🏗️ build`, `✅ check`, `🔷 type`, `🧹 lint`, `✨ format`, `🧪 test`, `👁️ watch`, `📦 outdated`, `🛡️ audit` y `🤖 ci`.

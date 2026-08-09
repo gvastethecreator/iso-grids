@@ -1,54 +1,27 @@
 # Tareas realizadas
 
-> Las referencias a Bun registran la sesión original. El flujo vigente usa pnpm desde 2026-08-08.
+## Mantenimiento 2026-08-09
 
-## Infraestructura y toolchain
+- pnpm 11.21 quedó fijado como package manager canónico; no existe dependencia operativa de Bun.
+- Se actualizaron todos los paquetes directos y se migraron TypeScript 7, jsdom 30, Oxfmt 0.62 y Vite+ 0.2.8.
+- Se elevó el engine de Node al mínimo real de jsdom 30.
+- Se eliminó `react-color` y sus tipos; los selectores nativos redujeron el JS de producción 27,9%.
+- Se retiraron los directos sin uso `@gsap/react` y `rolldown` (Rolldown sigue provisto por Vite).
+- Se estabilizaron los listeners de drag de `IsometricGrid`.
+- Se corrigió la exportación SVG/PNG: el contenedor referenciado se usa directamente y las URLs temporales no se revocan antes de la descarga.
+- Los paneles inician colapsados en pantallas pequeñas y mantienen el canvas utilizable.
+- Se eliminó el wrapper de comandos que creaba logs y los punteros/documentos sin contenido propio.
+- Se actualizaron README, arquitectura, dependencias, guía, deuda, `.gitignore` y tareas de VS Code.
+- Se regeneró el lockfile y se revisaron changelogs oficiales.
 
-- Migración de scripts a **Bun**.
-- Actualización a **Vite 8**.
-- Configuración de **Vitest + coverage (v8)**.
-- Integración de **OXC** (`oxlint`, `oxfmt`) en scripts.
-- Incorporación de dependencias para **Vite+** y scripts `vp:*`.
+## Base funcional existente
 
-## Calidad y DX
+- Estado e historial delegados a hooks de dominio.
+- Atajos que ignoran campos editables.
+- Zoom/pan sincronizados y drag compatible con undo/redo.
+- Validación Zod de JSON importado.
+- Throttling con `requestAnimationFrame` en interacciones intensivas.
+- Paneles flotantes con teclado, foco y atributos accesibles.
+- Pruebas de historial, debounce, estado, grilla y paneles, incluido el arranque responsive.
 
-- Se creó `scripts/run-task.mjs` para persistir logs en `logs/`.
-- Se añadió `.vscode/tasks.json` con nombres cortos y emojis.
-- Se reforzó `tsconfig.json` con `strict` y opciones de robustez.
-
-## Frontend y runtime
-
-- Eliminación de CDN y `importmap` en `index.html`.
-- Traspaso de estilos a `index.css` (sin rediseñar UI).
-- Integración de GSAP vía paquete NPM (sin global `any`).
-- Mejora de shortcuts para ignorar campos editables reales.
-- Corrección de sincronización de zoom/pan entre controles y canvas.
-- Movimientos drag de celdas/labels ahora preservan historial undo/redo.
-- Corrección de mutación accidental por `sort` directo sobre props.
-- Refactor principal de `App.tsx` usando hooks de dominio:
-  - `useGridEditorState`
-  - `useGridView`
-  - `useKeyboardToolShortcuts`
-- Endurecimiento de importación JSON mediante schema validation con `zod`.
-- Throttling con `requestAnimationFrame` integrado en interacciones intensivas de `IsometricGrid`.
-- Mejora de accesibilidad en `FloatingPanel`:
-  - foco más predecible al expandir/colapsar
-  - `aria-*` para contenido/control
-  - movimiento del panel con teclado
-
-## Testing
-
-- Nuevos tests unitarios para:
-  - `useHistory`
-  - `useDebouncedCallback`
-  - utilitario `isTypingTarget`
-  - `gridState` (sanitización y validación estructural)
-  - `IsometricGrid` (paint drag, zoom wheel, commit de drag)
-  - `FloatingPanel` (teclado, expansión y foco)
-
-## Validación reciente
-
-- `bun run format` ✅
-- `bun run check` ✅
-- `bun run build` ✅
-- Cobertura actual reportada por Vitest: 16 tests aprobados.
+La evidencia completa de esta iteración está en [MAINTENANCE_2026-08-09.md](MAINTENANCE_2026-08-09.md).

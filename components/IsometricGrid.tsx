@@ -35,6 +35,9 @@ const ANIM_DURATION = 0.05;
 const ANIM_EASE = "power1.out";
 
 const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref) => {
+  const propsRef = useRef(props);
+  propsRef.current = props;
+
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
   const internalSvgRef = useRef<SVGSVGElement>(null);
@@ -409,7 +412,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   };
 
   const getCursor = useCallback(() => {
-    switch (props.activeTool) {
+    switch (propsRef.current.activeTool) {
       case "select":
         return "grab";
       case "paint":
@@ -419,7 +422,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       default:
         return "default";
     }
-  }, [props.activeTool]);
+  }, []);
 
   const updateDraggedElement = useRafThrottledCallback((clientX: number, clientY: number) => {
     if (!dragState.current) {
@@ -590,30 +593,28 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       // 1. Finish Selection Drag
       if (dragState.current) {
         const { type, id, finalGridPos, moved } = dragState.current;
+        const currentProps = propsRef.current;
         if (moved) {
           if (type === "label") {
-            const updatedLabels = props.labels.map((l) =>
+            const updatedLabels = currentProps.labels.map((l) =>
               l.id === id ? { ...l, x: finalGridPos.x, y: finalGridPos.y } : l,
             );
-            if (props.onCommitParamsChange) {
-              props.onCommitParamsChange({ labels: updatedLabels });
+            if (currentProps.onCommitParamsChange) {
+              currentProps.onCommitParamsChange({ labels: updatedLabels });
             } else {
-              props.onParamsChange({ labels: updatedLabels });
+              currentProps.onParamsChange({ labels: updatedLabels });
             }
           } else if (type === "cell") {
-            const updatedCells = props.coloredCells.map((c) =>
+            const updatedCells = currentProps.coloredCells.map((c) =>
               c.id === id ? { ...c, x: finalGridPos.x, y: finalGridPos.y } : c,
             );
-            if (props.onCommitParamsChange) {
-              props.onCommitParamsChange({ coloredCells: updatedCells });
+            if (currentProps.onCommitParamsChange) {
+              currentProps.onCommitParamsChange({ coloredCells: updatedCells });
             } else {
-              props.onParamsChange({ coloredCells: updatedCells });
+              currentProps.onParamsChange({ coloredCells: updatedCells });
             }
           }
         }
-        setTimeout(() => {
-          if (dragState.current) dragState.current.moved = false;
-        }, 0);
         dragState.current = null;
         document.body.style.cursor = getCursor();
       }
@@ -629,8 +630,9 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", handleMouseUp);
+      document.body.style.cursor = "default";
     };
-  }, [getCursor, props, updateDraggedElement]);
+  }, [getCursor, updateDraggedElement]);
 
   const handleContainerMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {

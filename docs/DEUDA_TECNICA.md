@@ -1,45 +1,21 @@
-# Deuda técnica
+# Deuda técnica vigente
 
-## Alta prioridad
+No quedan bloqueantes conocidos después del mantenimiento de 2026-08-09.
 
-## Media prioridad
+## Media
 
-1. **Estrategia de snapshot de historial**
-   - Formalizar convenciones de cuándo usar `saveSnapshot` para evitar casos frontera.
+1. Elevar la cobertura de `useGridEditorState`, `useGridView` y shortcuts. La cobertura focal actual es 57,14% de statements; las rutas puras de `gridState` llegan a 100%.
+2. Extraer exportación/importación de `App.tsx` solo cuando una segunda salida o formato justifique el límite. Hoy mantenerla en el orquestador evita una abstracción prematura.
 
-2. **Refactor fino restante de `App.tsx`**
-   - El orquestador principal ya delega estado, vista y shortcuts en hooks dedicados.
-   - Aún puede extraerse la lógica de export/import y paneles de label si se busca una composición todavía más granular.
+## Baja
 
-3. **Performance de bundle**
-   - El build sigue emitiendo advertencia por chunk principal > 500 kB.
-   - Evaluar code-splitting o lazy loading de paneles/utilidades secundarias.
+1. Añadir un diagrama visual del flujo herramienta → interacción SVG → historial si el equipo necesita onboarding adicional.
 
-## Baja prioridad
+## Resuelto
 
-1. **Limpieza de artefactos heredados**
-   - Revisar archivos legacy no usados en próximas iteraciones.
-
-2. **Documentación visual**
-   - Incluir diagramas de flujo de interacción canvas/tools.
-
-## Resuelto en esta iteración
-
-- **Cobertura de componentes complejos**
-  - Se añadieron pruebas para `IsometricGrid` cubriendo paint click+drag, zoom con wheel y commit de drag sobre celdas.
-
-- **Performance en grillas grandes**
-  - Se integró `useRafThrottledCallback` en drag, mouse move y wheel dentro de `IsometricGrid` para reducir trabajo por frame.
-
-- **Paneles flotantes**
-  - Se mejoró accesibilidad de teclado y focus management en `FloatingPanel`.
-  - El panel ahora expone atributos accesibles, soporta movimiento con flechas y gestiona mejor el foco al expandir/colapsar.
-
-- **Validación fuerte de JSON importado**
-  - Se implementó validación estructural con `zod` en `utils/gridState.ts`.
-  - La importación ahora devuelve errores legibles por campo y sanea el estado antes de aplicarlo.
-
-- **Refactorización principal de `App.tsx`**
-  - Se extrajo la coordinación de estado a `useGridEditorState`.
-  - Se extrajo la sincronización de zoom/pan a `useGridView`.
-  - Se extrajeron los atajos de teclado a `useKeyboardToolShortcuts`.
+- El chunk principal bajó de 525,72 kB a ≈379,3 kB al eliminar `react-color`; ya no dispara la advertencia de 500 kB.
+- Los listeners globales de drag dejaron de reinstalarse en cada cambio de props.
+- Los comandos dejaron de producir `logs/` residuales.
+- El estado JSON mantiene validación Zod antes de aplicarse.
+- SVG, PNG y JSON se descargan correctamente desde el build de producción.
+- Los paneles ya no cubren el canvas al iniciar en viewports móviles.

@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "🚀 Dev",
+      "label": "🚀 dev",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "dev"],
@@ -11,7 +11,15 @@
       "problemMatcher": []
     },
     {
-      "label": "🏗️ Build",
+      "label": "👀 preview",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "preview"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "🏗️ build",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "build"],
@@ -19,7 +27,7 @@
       "problemMatcher": []
     },
     {
-      "label": "✅ Check",
+      "label": "✅ check",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "check"],
@@ -27,7 +35,15 @@
       "problemMatcher": []
     },
     {
-      "label": "🧹 Lint",
+      "label": "🔷 type",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "typecheck"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "🧹 lint",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "lint"],
@@ -35,10 +51,48 @@
       "problemMatcher": []
     },
     {
-      "label": "🧪 Test",
+      "label": "✨ format",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "format"],
+      "problemMatcher": []
+    },
+    {
+      "label": "🧪 test",
       "type": "shell",
       "command": "pnpm",
       "args": ["run", "test"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "👁️ watch",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "test:watch"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "📦 outdated",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "deps:outdated"],
+      "problemMatcher": []
+    },
+    {
+      "label": "🛡️ audit",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "deps:audit"],
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "🤖 ci",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["run", "ci"],
       "group": "test",
       "problemMatcher": []
     }

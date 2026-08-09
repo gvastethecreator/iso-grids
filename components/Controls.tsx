@@ -1,6 +1,5 @@
 import React, { useState, useRef, ReactNode } from "react";
 import { ChevronUp } from "lucide-react";
-import { ChromePicker, type ColorResult } from "react-color";
 
 interface ControlProps {
   label: string;
@@ -73,25 +72,7 @@ export const ControlColor: React.FC<ColorProps> = ({
   onChange,
   onInteractionStart,
 }) => {
-  const [displayPicker, setDisplayPicker] = useState(false);
-
-  const handleOpen = () => {
-    if (onInteractionStart) onInteractionStart();
-    setDisplayPicker(true);
-  };
-
-  const handleClose = () => {
-    setDisplayPicker(false);
-  };
-
-  const popover: React.CSSProperties = { position: "absolute", zIndex: 100, right: 0, top: "30px" };
-  const cover: React.CSSProperties = {
-    position: "fixed",
-    top: "0px",
-    right: "0px",
-    bottom: "0px",
-    left: "0px",
-  };
+  const colorInputValue = /^#[0-9a-f]{6}$/i.test(value) ? value : "#000000";
 
   return (
     <div className="flex justify-between items-center mb-3 relative">
@@ -104,28 +85,18 @@ export const ControlColor: React.FC<ColorProps> = ({
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          aria-label={`${label} hex value`}
           className="w-16 bg-transparent p-0.5 font-mono text-[10px] text-center text-zinc-300 outline-none uppercase"
         />
-        <button
-          type="button"
-          onClick={handleOpen}
-          className="w-6 h-6 rounded border border-black/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_1px_2px_rgba(0,0,0,0.5)] hover:scale-105 transition-transform"
-          style={{ background: value }}
+        <input
+          type="color"
+          value={colorInputValue}
+          onPointerDown={onInteractionStart}
+          onChange={(event) => onChange(event.currentTarget.value)}
+          className="native-color-input w-7 h-7 cursor-pointer rounded border border-black/30"
           aria-label={`Change color for ${label}`}
         />
       </div>
-      {displayPicker && (
-        <div style={popover}>
-          <div style={cover} onClick={handleClose} />
-          <div className="bg-zinc-900 p-2 rounded-lg border border-white/10 shadow-2xl relative z-50">
-            <ChromePicker
-              color={value}
-              onChange={(color: ColorResult) => onChange(color.hex)}
-              disableAlpha={true}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };

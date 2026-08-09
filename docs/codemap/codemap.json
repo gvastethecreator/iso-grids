@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-08-08T11:55:19Z",
-  "generated_from_commit": "dbd565c7798d55836a22b7718a4a79a3116eca6a",
+  "generated_at": "2026-08-09T19:35:44Z",
+  "generated_from_commit": "c8c7131c7207f26fba319a928de6a10fceb6f7ea",
   "scope": [
     "."
   ],
@@ -12,7 +12,7 @@
       "type": "module",
       "boundary": "App",
       "entrypoints": [
-        "App.tsx:App"
+        "App.tsx:scheduleObjectUrlRevoke"
       ],
       "tests": [],
       "constraints": [
@@ -23,7 +23,7 @@
         "locations": [
           {
             "path": "App.tsx",
-            "symbol": "App"
+            "symbol": "scheduleObjectUrlRevoke"
           }
         ]
       }
@@ -173,29 +173,6 @@
       }
     },
     {
-      "id": "scripts",
-      "path": "scripts",
-      "role": "Owns the tracked files for the scripts module.",
-      "type": "service",
-      "boundary": "Scripts",
-      "entrypoints": [
-        "scripts/run-task.mjs:safeTaskName"
-      ],
-      "tests": [],
-      "constraints": [
-        "This baseline uses tracked source and explicit dependency references only."
-      ],
-      "evidence": {
-        "status": "verified",
-        "locations": [
-          {
-            "path": "scripts/run-task.mjs",
-            "symbol": "safeTaskName"
-          }
-        ]
-      }
-    },
-    {
       "id": "types",
       "path": "types.ts",
       "role": "Owns the tracked files for the types module.",
@@ -254,7 +231,7 @@
       "type": "module",
       "boundary": "Vite.Config",
       "entrypoints": [
-        "vite.config.ts:/// <reference types=\"vitest/config\" />"
+        "vite.config.ts:config"
       ],
       "tests": [],
       "constraints": [
@@ -265,7 +242,7 @@
         "locations": [
           {
             "path": "vite.config.ts",
-            "symbol": "/// <reference types=\"vitest/config\" />"
+            "symbol": "config"
           }
         ]
       }
@@ -384,10 +361,6 @@
             "symbol": "lucide-react"
           },
           {
-            "path": "components/Controls.tsx",
-            "symbol": "react-color"
-          },
-          {
             "path": "components/Header.tsx",
             "symbol": "react"
           },
@@ -406,6 +379,10 @@
           {
             "path": "components/ZoomControls.tsx",
             "symbol": "react"
+          },
+          {
+            "path": "components/ZoomControls.tsx",
+            "symbol": "lucide-react"
           }
         ]
       }
@@ -570,20 +547,6 @@
           {
             "path": "index.tsx",
             "symbol": "react-dom/client"
-          }
-        ]
-      }
-    },
-    {
-      "from": "repository",
-      "to": "scripts",
-      "type": "calls",
-      "evidence": {
-        "status": "verified",
-        "locations": [
-          {
-            "path": "package.json",
-            "symbol": "scripts/run-task.mjs"
           }
         ]
       }

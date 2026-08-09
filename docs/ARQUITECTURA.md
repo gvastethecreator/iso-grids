@@ -1,31 +1,36 @@
-# Arquitectura técnica
+# Arquitectura
 
-## Stack principal
+ISO Grid es una SPA 100% client-side. No tiene backend ni persistencia remota; los archivos JSON son el límite de entrada/salida del estado.
 
-- **React 19 + TypeScript** para UI y tipado estático.
-- **Vite 8** para desarrollo/build.
-- **Rolldown (vía Vite 8)** como bundler base.
-- **OXC** (`oxlint` + `oxfmt`) para lint y formato.
-- **Vitest** para pruebas unitarias y cobertura.
-- **pnpm** como package manager y **Node.js** como runtime de scripts.
+## Flujo principal
 
-## Estructura actual
+1. `App.tsx` compone paneles y coordina herramientas, selección, vista y archivos.
+2. `useGridEditorState` conserva el estado validado y su historial undo/redo.
+3. `IsometricGrid` proyecta el dominio a SVG y gestiona paint, drag, pan y zoom.
+4. Los paneles reciben valores y callbacks; no mantienen una copia del dominio.
+5. `gridState.ts` valida y sanea JSON antes de reemplazar el estado activo.
 
-- `App.tsx`: orquestador de estado global y composición de paneles.
-- `components/IsometricGrid.tsx`: render SVG, interacción de canvas y animaciones GSAP.
-- `hooks/useHistory.ts`: historial undo/redo con modo efímero.
-- `hooks/useDebouncedCallback.ts`: utilitario de debounce para interacciones.
-- `components/panels/*`: UI modular por dominio (tools, styling, grid, export).
+## Límites
 
-## Decisiones clave recientes
+- `types.ts`: contratos de grilla, celdas, etiquetas y vista.
+- `utils/gridState.ts`: defaults, normalización y esquema Zod.
+- `hooks/`: estado e interacciones reutilizables.
+- `components/panels/`: controles por dominio.
+- `components/IsometricGrid.tsx`: render e interacción SVG; GSAP queda aislado aquí.
 
-1. **Eliminación de CDN runtime** (Tailwind/GSAP/importmap) para asegurar reproducibilidad.
-2. **Sincronización explícita de vista** (zoom/pan) entre `App` y `IsometricGrid`.
-3. **Registro de drag en historial** para que movimientos de label/cell soporten undo/redo.
-4. **No mutación de props en render** (ordenamiento de celdas memoizado).
+## Decisiones vigentes
 
-## Calidad y observabilidad
+- pnpm y Node son el único toolchain operativo; no hay requisito de Bun.
+- Las importaciones de CSS se tipan con `vite/client` para TypeScript 7.
+- `vite.config.ts` conserva tipos compatibles con los plugins de Vite y expone el bloque `fmt` que Vite+ usa para excluir artefactos generados.
+- El color usa controles nativos: menos JS, mejor entrada táctil y menor superficie de dependencias.
+- Los listeners globales de drag se instalan de forma estable y leen las props vigentes desde una ref; los cambios de estado ya no recrean listeners.
+- Las interacciones de alta frecuencia pasan por `requestAnimationFrame`.
+- La exportación clona el SVG y elimina overlays de preview/selección.
+- Los comandos son directos y no generan logs residuales por defecto.
+- En viewports de hasta 640 px los paneles inician colapsados para conservar el canvas; cada encabezado sigue disponible con teclado o toque.
+- Las URLs temporales de exportación se liberan después de iniciar la descarga, no en el mismo tick.
 
-- Scripts de `lint`, `test`, `build` y `check` persisten salida en `logs/`.
-- Cobertura habilitada por V8 (`coverage/`).
-- Task runner de VS Code en `.vscode/tasks.json`.
+## Calidad
+
+`pnpm run check` valida formato, lint, tipos y pruebas. `pnpm run ci` agrega el build de producción. El mapa generado vive en `docs/codemap/`.

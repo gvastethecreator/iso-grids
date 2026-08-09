@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 import { Wand2, Undo2, Redo2, Move, Paintbrush, Type } from "lucide-react";
 import FloatingPanel from "./FloatingPanel";
-import { ChromePicker, type ColorResult } from "react-color";
 
 export type ActiveTool = "select" | "paint" | "text";
 
@@ -26,23 +25,6 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
   canUndo,
   canRedo,
 }) => {
-  const [displayColorPicker, setDisplayColorPicker] = useState(false);
-
-  // popover styles
-  const popover: React.CSSProperties = {
-    position: "absolute",
-    zIndex: 10,
-    top: "48px",
-    left: "0px",
-  };
-  const cover: React.CSSProperties = {
-    position: "fixed",
-    top: "0px",
-    right: "0px",
-    bottom: "0px",
-    left: "0px",
-  };
-
   const toolButtonBase =
     "tactile-surface p-2.5 rounded transition-all duration-150 text-zinc-400 hover:text-zinc-100";
   const toolButtonActive =
@@ -54,6 +36,7 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
       icon={<Wand2 size={15} />}
       width="auto"
       initialPosition={{ right: 24, y: 24 }}
+      collapseOnSmallScreens
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-center gap-2">
@@ -101,26 +84,14 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
             <Type size={18} />
           </button>
           <div className="w-px h-8 bg-zinc-950 border-r border-white/10 mx-1"></div>
-          <div className="relative">
-            <button
-              onClick={() => setDisplayColorPicker(!displayColorPicker)}
-              className="w-10 h-10 rounded shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] border border-black/50 hover:scale-105 transition-transform"
-              style={{ backgroundColor: paintColor }}
-              aria-label="Open Color Picker"
-            ></button>
-            {displayColorPicker ? (
-              <div style={popover}>
-                <div style={cover} onClick={() => setDisplayColorPicker(false)} />
-                <div className="bg-zinc-900 p-2 rounded-lg border border-white/10 shadow-2xl">
-                  <ChromePicker
-                    color={paintColor}
-                    onChange={(color: ColorResult) => setPaintColor(color.hex)}
-                    disableAlpha={true}
-                  />
-                </div>
-              </div>
-            ) : null}
-          </div>
+          <input
+            type="color"
+            value={paintColor}
+            onChange={(event) => setPaintColor(event.currentTarget.value)}
+            className="native-color-input w-10 h-10 cursor-pointer rounded border border-black/50"
+            aria-label="Paint color"
+            title="Paint color"
+          />
         </div>
       </div>
     </FloatingPanel>

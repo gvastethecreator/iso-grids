@@ -8,6 +8,12 @@ import FloatingPanel from "../components/panels/FloatingPanel";
 
 describe("FloatingPanel", () => {
   beforeEach(() => {
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      writable: true,
+      value: vi.fn().mockReturnValue({ matches: false }),
+    });
+
     Object.defineProperty(globalThis, "requestAnimationFrame", {
       configurable: true,
       writable: true,
@@ -22,6 +28,25 @@ describe("FloatingPanel", () => {
       writable: true,
       value: vi.fn(),
     });
+  });
+
+  it("inicia colapsado en pantallas pequeñas cuando el panel lo solicita", () => {
+    vi.mocked(window.matchMedia).mockReturnValue({ matches: true } as MediaQueryList);
+
+    render(
+      <FloatingPanel
+        title="Panel Compacto"
+        icon={<Settings size={14} />}
+        initialPosition={{ x: 24, y: 80 }}
+        collapseOnSmallScreens
+      >
+        <input aria-label="Control compacto" />
+      </FloatingPanel>,
+    );
+
+    expect(
+      screen.getByRole("button", { name: /expand panel compacto/i }).getAttribute("aria-expanded"),
+    ).toBe("false");
   });
 
   it("expande el panel y mueve el foco al primer control interactivo", () => {

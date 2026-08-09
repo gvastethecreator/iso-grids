@@ -1,17 +1,11 @@
-# Documentación del proyecto
+# Documentación
 
-Esta carpeta centraliza toda la documentación técnica y operativa del proyecto.
+- [Arquitectura](ARQUITECTURA.md): límites, estado e interacciones.
+- [Guía de uso](GUIA_USO.md): flujo local y comandos.
+- [Dependencias](DEPENDENCIAS.md): inventario, versiones y notas de migración.
+- [Mantenimiento 2026-08-09](MAINTENANCE_2026-08-09.md): cambios, evidencia y decisiones.
+- [Tareas realizadas](TASKS_REALIZADAS.md): historial resumido.
+- [Deuda técnica](DEUDA_TECNICA.md): trabajo pendiente real.
+- [Mapa de código](codemap/codemap.html): vista generada del repositorio.
 
-## Índice
-
-- `ARQUITECTURA.md`: visión técnica del sistema.
-- `DEPENDENCIAS.md`: inventario de dependencias, propósito y estado.
-- `GUIA_USO.md`: flujo de uso y comandos para desarrollo.
-- `TASKS_REALIZADAS.md`: bitácora de mejoras implementadas.
-- `DEUDA_TECNICA.md`: backlog técnico priorizado.
-
-## Convención
-
-- Toda nueva decisión de arquitectura debe quedar documentada aquí.
-- Toda dependencia agregada/eliminada debe actualizar `DEPENDENCIAS.md`.
-- Toda mejora relevante debe registrarse en `TASKS_REALIZADAS.md`.
+Las decisiones de arquitectura y los cambios de dependencias deben actualizar estos documentos en la misma modificación.

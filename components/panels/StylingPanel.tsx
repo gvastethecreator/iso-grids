@@ -35,6 +35,7 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
       title="Styling"
       icon={<Palette size={15} />}
       initialPosition={{ x: 24, bottom: 24 }}
+      collapseOnSmallScreens
     >
       <ControlSlider
         icon={<Baseline size={12} className="text-zinc-500" />}
