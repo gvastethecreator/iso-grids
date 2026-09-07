@@ -34,3 +34,6 @@ test-results/
 # Env files
 .env
 .env.*
+
+# Vitest 5 artifacts
+.vitest/
