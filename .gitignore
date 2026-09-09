@@ -37,3 +37,9 @@ test-results/
 
 # Vitest 5 artifacts
 .vitest/
+
+# Code map writer scratch
+docs/codemap/.staging/
+docs/codemap/.review/
+docs/codemap/.publication/
+docs/codemap/.publisher.lock

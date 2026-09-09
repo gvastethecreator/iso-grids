@@ -1,81 +1,264 @@
 {
-  "current_commit": "c8c7131c7207f26fba319a928de6a10fceb6f7ea",
+  "schema_version": 2,
+  "source_commit": "d501f2660bb0d4bc02c4d54e04efc5240b26599e",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-09T19:35:44Z",
-  "scanned_scope": [
-    "."
-  ],
-  "excluded_directories": [
-    ".cache",
-    ".git",
-    ".hg",
-    ".next",
-    ".nuxt",
-    ".scratch",
-    ".svn",
-    ".turbo",
-    ".venv",
-    "__pycache__",
-    "build",
-    "coverage",
-    "dist",
-    "docs/codemap",
-    "generated",
-    "node_modules",
-    "out",
-    "target",
-    "vendor",
-    "venv"
-  ],
-  "fingerprint_algorithm": "sha256-path-content-v1",
-  "modules": [
-    {
-      "id": ".",
-      "path": ".",
-      "file_count": 16,
-      "fingerprint": "0292127136313f0fc60d258224acf22f6569ce4ed92767a35ffea9b27b37a452"
+  "generated_at": "2026-09-09T22:53:38Z",
+  "generation_id": "7fa5b2828fc9f781ebb047a4420976deb4f6554ba4e5bbf35e5192e155703c3e",
+  "analysis": {
+    "version": "syntax-1",
+    "digest": "277e322054c030f72811f774ad4e959bcf8d1244bfb70c076e298cf824ccdc3c"
+  },
+  "inventory": {
+    "policy": {
+      "inventory": "working-tree",
+      "scope": [
+        "."
+      ],
+      "exclude": [
+        ".agents",
+        ".cache",
+        ".git",
+        ".hg",
+        ".next",
+        ".nuxt",
+        ".obsidian",
+        ".scratch",
+        ".svn",
+        ".turbo",
+        ".venv",
+        ".vscode",
+        "__pycache__",
+        "build",
+        "coverage",
+        "dist",
+        "docs/codemap",
+        "generated",
+        "node_modules",
+        "out",
+        "target",
+        "vendor",
+        "venv"
+      ],
+      "config_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     },
-    {
-      "id": ".vscode",
-      "path": ".vscode",
-      "file_count": 1,
-      "fingerprint": "0a101ece4d47f3810b84ded8ddb723e9293e80d1678ca5fb420ee0edb6637e94"
-    },
-    {
-      "id": "components",
-      "path": "components",
-      "file_count": 9,
-      "fingerprint": "20da798c1491971d62a02a9cea571f208149e65d12e3d119c99cc1a82b8c3ce4"
-    },
-    {
-      "id": "docs",
-      "path": "docs",
-      "file_count": 6,
-      "fingerprint": "53d7ab688e5604b90df591099dacbdedc9c947414836b5e0b6b56829cd557f73"
-    },
-    {
-      "id": "hooks",
-      "path": "hooks",
-      "file_count": 6,
-      "fingerprint": "de3e639ea76d53310bd83e2c853a52e5ef548d10227a595bf3ef325d8ab7402f"
-    },
-    {
-      "id": "scripts",
-      "path": "scripts",
-      "file_count": 1,
-      "fingerprint": "45ff88eacaf1493ba31de729e48ce6d6d6595fb1273d400ae008d490a3a97d43"
-    },
-    {
-      "id": "tests",
-      "path": "tests",
-      "file_count": 6,
-      "fingerprint": "3c48e262718d2622193fa14adf325877d9eabdb6d44f2ff9490ec0c7d6faf645"
-    },
-    {
-      "id": "utils",
-      "path": "utils",
-      "file_count": 2,
-      "fingerprint": "a30eeeb4aa0a17581f958eebe6ca7908f71a4df52f31c4b02dd5eac974d69c91"
-    }
-  ]
+    "files": [
+      {
+        "path": "App.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "69e431cc73dfead39531c6ae23cd8c4836b762a8f2a5afe3440f893b5ca3f09e",
+        "size": 13498
+      },
+      {
+        "path": "components/Controls.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "08ac2ce8aae78684aac1c266185c49996d4f70d3527512bfb1c360f4a9514728",
+        "size": 5516
+      },
+      {
+        "path": "components/Header.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "52bf61a7c5080c8b8812d4e6ca6fafb5b4523ef4663cea87c8b8575b4eb75bfa",
+        "size": 777
+      },
+      {
+        "path": "components/IsometricGrid.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "18a8caffb0a56f34f4489c989ea69bd64c59723a8b0b7f2a9ee36c166cd1ebaf",
+        "size": 30728
+      },
+      {
+        "path": "components/ZoomControls.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "29f3da6cc5b791aa8c5db6b7878ba059739b357337184fc7e1312293ef0f27ab",
+        "size": 2062
+      },
+      {
+        "path": "components/panels/ExportMenu.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "01f52280d45237b3f17e9eb59e2e5dd475b0833581eeb5d0bd85f851dd318a35",
+        "size": 4595
+      },
+      {
+        "path": "components/panels/FloatingPanel.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1d3ebedcd0ceb4e61f778e5c4f5d53e0ad6dcf877aeb5a7d9f7874b5f628dba5",
+        "size": 9597
+      },
+      {
+        "path": "components/panels/GridSettingsPanel.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2a5d33a3b40c9cacd4b40826ff21c1d8b7eb0ae5ad929639370ae78bc42a1232",
+        "size": 4789
+      },
+      {
+        "path": "components/panels/StylingPanel.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1fc2886796a6bf5f12c05f28dee51b3f586455ba4070439b456101aeb596b019",
+        "size": 3791
+      },
+      {
+        "path": "components/panels/ToolsPanel.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "16623d7b0dd519d9741e5c58384bdcc4c5a277201704ac3db6b7d9feea05ecbf",
+        "size": 3210
+      },
+      {
+        "path": "hooks/useDebouncedCallback.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3d1e593d2050aab55bf7c6aa566ccd831e64e10ce362c0c8caaee4a456d760b8",
+        "size": 1645
+      },
+      {
+        "path": "hooks/useGridEditorState.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "677cb9771c073ba5c01d402ceaa4ee936b26c36b7bd279a0fe05771c24dcec6e",
+        "size": 2022
+      },
+      {
+        "path": "hooks/useGridView.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e393e73611d1283b143ed9789396e841969eb9a93f8c5fbc1759837ba2eba5d1",
+        "size": 1228
+      },
+      {
+        "path": "hooks/useHistory.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "78e57e11c52998b3406e58caa829224ec49cd3e7c61c7abe371526cc23a155bf",
+        "size": 3067
+      },
+      {
+        "path": "hooks/useKeyboardToolShortcuts.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ffc0c577853326bc740d9761f590d09bd45660bb75c1f2962e331a8da343dfc9",
+        "size": 1263
+      },
+      {
+        "path": "hooks/useRafThrottledCallback.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fe800dcfde66a95848027dcc219910feb11362c4610e557aef3846bea33c2f74",
+        "size": 870
+      },
+      {
+        "path": "index.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b16aca68082ebe4bcad7446b8e6e4e260c54a564465f8df4035f8db8c88f51a4",
+        "size": 373
+      },
+      {
+        "path": "package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e42bba40b6f4acab05331ab0a5d65271f63d32e093efab57bce393dceb9ec1d8",
+        "size": 1552
+      },
+      {
+        "path": "postcss.config.mjs",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5b0bc4c78be977cd81f947fb5563aaa7cc6d451e6f1c53a3260b7656a7144d20",
+        "size": 70
+      },
+      {
+        "path": "tests/FloatingPanel.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "01acce955a594e5b5d9ffc0fe846c3ac3f41f786eedb3a42bead0a5f95d14871",
+        "size": 3489
+      },
+      {
+        "path": "tests/IsometricGrid.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9cd395654c5b656821372f55e4cda8bbccbaa411c1728c58c22a6ee939f955a0",
+        "size": 5891
+      },
+      {
+        "path": "tests/dom-utils.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "06e59e44f1c78ff4e456a127b359ed016807ef8934db1f3957d270cc11c49a4d",
+        "size": 891
+      },
+      {
+        "path": "tests/gridState.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "32784ddf10fdfa2e810cdea47aa016ff248857ab00de2b1b7651c2eef030d028",
+        "size": 4337
+      },
+      {
+        "path": "tests/useDebouncedCallback.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c74977a0205efeeed181d4727dcdfc9eb732325f6e1fb9a4501a62355079e43b",
+        "size": 776
+      },
+      {
+        "path": "tests/useHistory.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fd37950e1cf56482a652298f3df1e06a265f4a67e46ae120918529bfd9926a2e",
+        "size": 1611
+      },
+      {
+        "path": "tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c625910ce813c12ba3d3f91c4eb6f0844730dbf181bcb45d66bd80e2e209a111",
+        "size": 629
+      },
+      {
+        "path": "types.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "87249934cf31b9bc853730fbd532f92410a8221fd1208cc84b78261a48999796",
+        "size": 2196
+      },
+      {
+        "path": "utils/dom.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "52fd104ee2912ea08afe6290dca4949e408071cc6825b5faa32a6d691dd7e613",
+        "size": 753
+      },
+      {
+        "path": "utils/gridState.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7a446375505bdbe42599f0fc6fd437432d1c40df9e19ed4f3e18f38726fce715",
+        "size": 5263
+      },
+      {
+        "path": "vite.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "85001dc1b1743f06dc40443d8dad8396631caa4f42f29068c19778647a1685fa",
+        "size": 1101
+      }
+    ],
+    "digest": "3956b29f94cf943a2b88a5c3ffbee0679ccb8a8eced4f10785ac313a5b4728ec"
+  },
+  "source_digest": "2e22625e3a25292e3c33d83b1ecd4cabce0312baa6b5881082b9e8880cd1eaa6",
+  "artifact_hashes": {
+    "codemap.json": "e20d98a26b8b7cee95d9ecd3c0c1a14be191b1578c1a063efc8581958f8e7c66",
+    "codemap.md": "70d6d6279fc0e3d3020ee68b58f993e9d9d5af09840956bb595a134efb19996c",
+    "codemap.html": "5d8ee9f33db7eba2463884a062bab73ef30d84b1149d2fad455dcf77cbd13541"
+  }
 }

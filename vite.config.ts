@@ -7,7 +7,12 @@ import { defineConfig, type UserConfig } from "vite";
 const config: UserConfig & { fmt: { ignorePatterns: string[] } } = {
   plugins: [react()],
   fmt: {
-    ignorePatterns: ["docs/codemap/codemap.html", "docs/codemap/codemap.json"],
+    ignorePatterns: [
+      "docs/codemap/codemap.html",
+      "docs/codemap/codemap.json",
+      "docs/codemap/codemap.md",
+      "docs/codemap/codemap.lock",
+    ],
   },
   server: {
     port: 3000,

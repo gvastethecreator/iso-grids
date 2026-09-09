@@ -1,11 +1,9 @@
-# Documentación
+# Documentation
 
-- [Arquitectura](ARQUITECTURA.md): límites, estado e interacciones.
-- [Guía de uso](GUIA_USO.md): flujo local y comandos.
-- [Dependencias](DEPENDENCIAS.md): inventario, versiones y notas de migración.
-- [Mantenimiento 2026-08-09](MAINTENANCE_2026-08-09.md): cambios, evidencia y decisiones.
-- [Tareas realizadas](TASKS_REALIZADAS.md): historial resumido.
-- [Deuda técnica](DEUDA_TECNICA.md): trabajo pendiente real.
-- [Mapa de código](codemap/codemap.html): vista generada del repositorio.
+- [Usage](usage.md): install, editor shortcuts, and commands
+- [Architecture](architecture.md): client-side layout and boundaries
+- [Dependencies](dependencies.md): stack, engines, and install policy
+- [Known limits](known-limits.md): remaining work
+- [Code map](codemap/codemap.html): generated repository map
 
-Las decisiones de arquitectura y los cambios de dependencias deben actualizar estos documentos en la misma modificación.
+Update these pages when architecture or commands change.
