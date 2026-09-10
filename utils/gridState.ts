@@ -8,9 +8,10 @@ export const DEFAULT_GRID_PARAMS: GridParams = {
   projectionAngle: 50,
   lineThickness: 1,
   padding: 40,
-  lineColor: "#52525b",
-  fillColor: "#18181b",
-  backgroundColor: "#000000",
+  lineColor: "#bbbbbb",
+  fillColor: "#111111",
+  halftoneOpacity: 0.1,
+  backgroundColor: "#111111",
   labels: [],
   coloredCells: [],
   backgroundGrid: {
@@ -53,6 +54,7 @@ const gridParamsSchema = z.object({
   padding: z.number().finite(),
   lineColor: z.string(),
   fillColor: z.string(),
+  halftoneOpacity: z.number().finite().optional(),
   backgroundColor: z.string(),
   labels: z.array(cellLabelSchema),
   coloredCells: z.array(coloredCellSchema),
@@ -98,7 +100,7 @@ function sanitizeCellLabel(label: CellLabel, width: number, depth: number): Cell
     y: clampCoordinate(label.y, depth),
     text: label.text.trim().slice(0, 200) || "Label",
     orientation: sanitizeLabelOrientation(label.orientation),
-    color: sanitizeColor(label.color, "#e4e4e7"),
+    color: sanitizeColor(label.color, "#bbbbbb"),
   };
 }
 
@@ -136,6 +138,7 @@ export function sanitizeGridParams(input: Partial<GridParams> | GridParams): Gri
     padding: clamp(Math.round(merged.padding), 0, 400),
     lineColor: sanitizeColor(merged.lineColor, DEFAULT_GRID_PARAMS.lineColor),
     fillColor: sanitizeColor(merged.fillColor, DEFAULT_GRID_PARAMS.fillColor),
+    halftoneOpacity: clamp(merged.halftoneOpacity ?? DEFAULT_GRID_PARAMS.halftoneOpacity, 0, 1),
     backgroundColor: sanitizeColor(merged.backgroundColor, DEFAULT_GRID_PARAMS.backgroundColor),
     labels: merged.labels.map((label) => sanitizeCellLabel(label, width, depth)),
     coloredCells: merged.coloredCells.map((cell) => sanitizeColoredCell(cell, width, depth)),

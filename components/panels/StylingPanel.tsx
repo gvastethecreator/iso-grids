@@ -1,17 +1,7 @@
 import React from "react";
-import {
-  Palette,
-  Baseline,
-  Frame,
-  PenLine,
-  PaintBucket,
-  Square,
-  LayoutGrid,
-  Contrast,
-  Expand,
-} from "lucide-react";
+import { Palette, Baseline, Frame, Contrast, LayoutGrid, Expand } from "lucide-react";
 import FloatingPanel from "./FloatingPanel";
-import { ControlSlider, ControlColor, Toggle } from "../Controls";
+import { ControlSlider, Toggle } from "../Controls";
 import type { GridParams } from "../../types";
 
 interface StylingPanelProps {
@@ -25,7 +15,6 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
   onParamChangeEphemeral,
   onInteractionStart,
 }) => {
-  // Background Grid specific helpers
   const handleBgGridChange = (newValues: Partial<GridParams["backgroundGrid"]>) => {
     onParamChangeEphemeral({ backgroundGrid: { ...params.backgroundGrid, ...newValues } });
   };
@@ -34,11 +23,11 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
     <FloatingPanel
       title="Styling"
       icon={<Palette size={15} />}
-      initialPosition={{ x: 24, bottom: 24 }}
+      initialPosition={{ right: 24, y: 236 }}
       collapseOnSmallScreens
     >
       <ControlSlider
-        icon={<Baseline size={12} className="text-zinc-500" />}
+        icon={<Baseline size={12} />}
         label="Line Thickness"
         value={params.lineThickness}
         onSlideStart={onInteractionStart}
@@ -49,7 +38,7 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
         unit="px"
       />
       <ControlSlider
-        icon={<Frame size={12} className="text-zinc-500" />}
+        icon={<Frame size={12} />}
         label="Padding"
         value={params.padding}
         onSlideStart={onInteractionStart}
@@ -58,34 +47,20 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
         max={200}
         unit="px"
       />
-      <div className="h-px bg-zinc-800 my-3 shadow-[0_1px_0_rgba(255,255,255,0.05)]"></div>
-
-      <ControlColor
-        icon={<PenLine size={12} className="text-zinc-500" />}
-        label="Line Color"
-        value={params.lineColor}
-        onInteractionStart={onInteractionStart}
-        onChange={(val) => onParamChangeEphemeral({ lineColor: val })}
+      <ControlSlider
+        icon={<Contrast size={12} />}
+        label="Halftone"
+        value={params.halftoneOpacity}
+        onSlideStart={onInteractionStart}
+        onChange={(val) => onParamChangeEphemeral({ halftoneOpacity: val })}
+        min={0}
+        max={1}
+        step={0.05}
       />
-      <ControlColor
-        icon={<PaintBucket size={12} className="text-zinc-500" />}
-        label="Fill Color"
-        value={params.fillColor}
-        onInteractionStart={onInteractionStart}
-        onChange={(val) => onParamChangeEphemeral({ fillColor: val })}
-      />
-      <ControlColor
-        icon={<Square size={12} className="text-zinc-500" />}
-        label="Background"
-        value={params.backgroundColor}
-        onInteractionStart={onInteractionStart}
-        onChange={(val) => onParamChangeEphemeral({ backgroundColor: val })}
-      />
-
-      <div className="h-px bg-zinc-800 my-3 shadow-[0_1px_0_rgba(255,255,255,0.05)]"></div>
+      <hr className="tui-sep" />
 
       <Toggle
-        icon={<LayoutGrid size={12} className="text-zinc-500" />}
+        icon={<LayoutGrid size={12} />}
         label="Background Grid"
         checked={params.backgroundGrid.enabled}
         onChange={(enabled) => {
@@ -94,27 +69,15 @@ const StylingPanel: React.FC<StylingPanelProps> = ({
         }}
       />
       {params.backgroundGrid.enabled && (
-        <>
-          <ControlSlider
-            icon={<Contrast size={12} className="text-zinc-500" />}
-            label="Opacity"
-            value={params.backgroundGrid.opacity}
-            onSlideStart={onInteractionStart}
-            onChange={(opacity) => handleBgGridChange({ opacity })}
-            min={0}
-            max={1}
-            step={0.05}
-          />
-          <ControlSlider
-            icon={<Expand size={12} className="text-zinc-500" />}
-            label="Extension"
-            value={params.backgroundGrid.extension}
-            onSlideStart={onInteractionStart}
-            onChange={(extension) => handleBgGridChange({ extension })}
-            min={0}
-            max={50}
-          />
-        </>
+        <ControlSlider
+          icon={<Expand size={12} />}
+          label="Extension"
+          value={params.backgroundGrid.extension}
+          onSlideStart={onInteractionStart}
+          onChange={(extension) => handleBgGridChange({ extension })}
+          min={0}
+          max={50}
+        />
       )}
     </FloatingPanel>
   );

@@ -23,10 +23,11 @@ ISO Grid is a client-side SPA. It has no backend and no remote persistence. JSON
 - pnpm and Node are the only operational toolchain. A second JavaScript package manager is not required.
 - CSS imports are typed with `vite/client` for TypeScript 7.
 - `vite.config.ts` keeps types compatible with Vite plugins and exposes the `fmt` block that Vite+ uses to exclude generated artifacts.
-- Color uses native `<input type="color">` controls.
+- Paint and label colors use native `<input type="color">` controls.
+- Chrome and canvas share `#111` / `#BBB`. Invert is `data-theme` on `documentElement`. Grid fill is an SVG halftone of those two colors. `halftoneOpacity` is in the grid JSON. Painted cells stay in the grid JSON.
 - Global drag listeners are installed once and read current props from a ref. State changes must not recreate those listeners.
 - High-frequency interactions go through `requestAnimationFrame`.
-- Export clones the SVG and removes preview/selection overlays.
+- Export clones the SVG, removes preview/selection overlays, and bakes `--paper` / `--ink` so the file does not depend on page CSS.
 - Commands are direct and must not write leftover logs by default.
 - On viewports up to 640 px, panels start collapsed so the canvas stays visible. Each header still works with keyboard or touch.
 - Temporary export URLs are released after the download starts, not on the same tick.

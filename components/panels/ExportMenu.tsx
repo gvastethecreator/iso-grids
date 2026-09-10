@@ -23,9 +23,16 @@ const ExportMenu: React.FC<ExportMenuProps> = ({
         setIsOpen(false);
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -35,53 +42,52 @@ const ExportMenu: React.FC<ExportMenuProps> = ({
   };
 
   return (
-    <div ref={menuRef} className="fixed bottom-6 right-6 z-30 font-sans">
+    <div ref={menuRef} className="fixed right-6 bottom-6 z-30">
       <div
-        className={`absolute bottom-full right-0 mb-4 w-64 bg-zinc-900/90 backdrop-blur-xl rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,1),0_0_0_1px_rgba(255,255,255,0.1)] overflow-hidden transition-all duration-250 ease-out origin-bottom-right ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-90 translate-y-4 pointer-events-none"}`}
+        className="tui-menu"
+        data-open={isOpen ? "true" : "false"}
+        role="menu"
+        aria-hidden={!isOpen}
+        inert={!isOpen}
       >
-        <div className="px-4 py-2.5 text-[10px] font-bold text-zinc-500 uppercase tracking-wider bg-black/40 border-b border-white/5">
-          Export As
-        </div>
+        <div className="tui-menu-kicker">Export</div>
         <button
+          type="button"
+          role="menuitem"
           onClick={() => handleAction(() => onExport("svg"))}
-          className="w-full flex items-center gap-3 px-5 py-3 text-left text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors group"
+          className="tui-menu-item"
         >
-          <FileJson
-            size={16}
-            className="text-indigo-400 group-hover:scale-110 transition-transform"
-          />
-          <span>Download Vector (SVG)</span>
+          <FileJson size={16} />
+          <span>Download SVG</span>
         </button>
         <button
+          type="button"
+          role="menuitem"
           onClick={() => handleAction(() => onExport("png"))}
-          className="w-full flex items-center gap-3 px-5 py-3 text-left text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors group"
+          className="tui-menu-item"
         >
-          <ImageIcon
-            size={16}
-            className="text-pink-400 group-hover:scale-110 transition-transform"
-          />
-          <span>Download Image (PNG)</span>
+          <ImageIcon size={16} />
+          <span>Download PNG</span>
         </button>
-        <div className="h-px bg-white/5 mx-4"></div>
-        <div className="px-4 py-2.5 text-[10px] font-bold text-zinc-500 uppercase tracking-wider bg-black/40 border-b border-white/5 border-t">
-          Project File
-        </div>
+        <hr className="tui-sep" style={{ margin: 0 }} />
+        <div className="tui-menu-kicker">Project</div>
         <button
+          type="button"
+          role="menuitem"
           onClick={() => handleAction(onSaveJson)}
-          className="w-full flex items-center gap-3 px-5 py-3 text-left text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors group"
+          className="tui-menu-item"
         >
-          <Download
-            size={16}
-            className="text-emerald-400 group-hover:scale-110 transition-transform"
-          />
-          <span>Save State (JSON)</span>
+          <Download size={16} />
+          <span>Save JSON</span>
         </button>
         <button
+          type="button"
+          role="menuitem"
           onClick={() => fileInputRef.current?.click()}
-          className="w-full flex items-center gap-3 px-5 py-3 text-left text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-colors group"
+          className="tui-menu-item"
         >
-          <Upload size={16} className="text-amber-400 group-hover:scale-110 transition-transform" />
-          <span>Load State (JSON)</span>
+          <Upload size={16} />
+          <span>Load JSON</span>
         </button>
         <input
           type="file"
@@ -92,17 +98,14 @@ const ExportMenu: React.FC<ExportMenuProps> = ({
         />
       </div>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`
-                    w-14 h-14 rounded-full flex items-center justify-center 
-                    text-white shadow-[0_8px_16px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] 
-                    transition-all duration-200 ease-in-out border border-black/50 border-t-white/10
-                    active:translate-y-0.5 active:shadow-inner
-                    ${isOpen ? "bg-zinc-200 text-black shadow-[0_0_20px_rgba(255,255,255,0.3)]" : "bg-linear-to-br from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600"}
-                `}
+        className="tui-fab"
         aria-label="Export options"
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
       >
-        {isOpen ? <ChevronUp size={24} /> : <Download size={24} />}
+        {isOpen ? <ChevronUp size={20} /> : <Download size={20} />}
       </button>
     </div>
   );

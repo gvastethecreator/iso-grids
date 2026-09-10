@@ -25,70 +25,75 @@ const ToolsPanel: React.FC<ToolsPanelProps> = ({
   canUndo,
   canRedo,
 }) => {
-  const toolButtonBase =
-    "tactile-surface p-2.5 rounded transition-all duration-150 text-zinc-400 hover:text-zinc-100";
-  const toolButtonActive =
-    "active text-indigo-400 !border-t-black/20 !border-b-white/10 !bg-zinc-950";
-
   return (
     <FloatingPanel
       title="Tools"
       icon={<Wand2 size={15} />}
-      width="auto"
+      width="280px"
       initialPosition={{ right: 24, y: 24 }}
       collapseOnSmallScreens
     >
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-center gap-2">
           <button
+            type="button"
             onClick={undo}
             disabled={!canUndo}
             title="Undo (Ctrl+Z)"
-            className={`${toolButtonBase} ${!canUndo ? "opacity-30" : ""}`}
+            aria-label="Undo"
+            className="tui-btn tui-btn-icon"
           >
             <Undo2 size={18} />
           </button>
           <button
+            type="button"
             onClick={redo}
             disabled={!canRedo}
             title="Redo (Ctrl+Shift+Z)"
-            className={`${toolButtonBase} ${!canRedo ? "opacity-30" : ""}`}
+            aria-label="Redo"
+            className="tui-btn tui-btn-icon"
           >
             <Redo2 size={18} />
           </button>
         </div>
-        <div className="h-px bg-zinc-800 w-full shadow-[0_1px_0_rgba(255,255,255,0.05)]"></div>
+        <hr className="tui-sep" />
         <div className="flex items-center justify-center gap-2">
           <button
+            type="button"
             onClick={() => setActiveTool("select")}
-            title="Move & Pan (V)"
-            aria-label="Select Tool"
-            className={`${toolButtonBase} ${activeTool === "select" ? toolButtonActive : ""}`}
+            title="Move and pan (V)"
+            aria-label="Select tool"
+            aria-pressed={activeTool === "select"}
+            className="tui-btn tui-btn-icon"
           >
             <Move size={18} />
           </button>
           <button
+            type="button"
             onClick={() => setActiveTool("paint")}
-            title="Paint Cells (B)"
-            aria-label="Paint Tool"
-            className={`${toolButtonBase} ${activeTool === "paint" ? toolButtonActive : ""}`}
+            title="Paint cells (B)"
+            aria-label="Paint tool"
+            aria-pressed={activeTool === "paint"}
+            className="tui-btn tui-btn-icon"
           >
             <Paintbrush size={18} />
           </button>
           <button
+            type="button"
             onClick={() => setActiveTool("text")}
-            title="Add Text (T)"
-            aria-label="Text Tool"
-            className={`${toolButtonBase} ${activeTool === "text" ? toolButtonActive : ""}`}
+            title="Add text (T)"
+            aria-label="Text tool"
+            aria-pressed={activeTool === "text"}
+            className="tui-btn tui-btn-icon"
           >
             <Type size={18} />
           </button>
-          <div className="w-px h-8 bg-zinc-950 border-r border-white/10 mx-1"></div>
+          <div className="mx-1 h-8 w-px bg-[var(--color-separator)]" />
           <input
             type="color"
             value={paintColor}
             onChange={(event) => setPaintColor(event.currentTarget.value)}
-            className="native-color-input w-10 h-10 cursor-pointer rounded border border-black/50"
+            className="native-color-input h-10 w-10 cursor-pointer"
             aria-label="Paint color"
             title="Paint color"
           />

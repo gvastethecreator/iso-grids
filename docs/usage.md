@@ -19,6 +19,7 @@ Vite serves the editor at http://localhost:3000.
 - `Ctrl+Z` / `Ctrl+Shift+Z`: undo / redo.
 - Wheel: zoom centered on the pointer.
 - Lower-right menu: export SVG or PNG, or save and load JSON.
+- `BW` in the header inverts chrome and canvas between `#111` and `#BBB`. Grid fill is a two-color halftone; Styling controls its opacity.
 
 Panel headers accept arrow keys to move, `Enter`/Space to open or close, and `Escape` to close.
 On screens up to 640 px, panels start collapsed so the grid stays visible.

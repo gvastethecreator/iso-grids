@@ -18,6 +18,7 @@ describe("gridState", () => {
       padding: -20,
       lineColor: "nope",
       fillColor: "also-nope",
+      halftoneOpacity: 4,
       backgroundColor: "bad-color",
       backgroundGrid: {
         enabled: true,
@@ -51,11 +52,12 @@ describe("gridState", () => {
     expect(sanitized.padding).toBe(0);
     expect(sanitized.lineColor).toBe(DEFAULT_GRID_PARAMS.lineColor);
     expect(sanitized.fillColor).toBe(DEFAULT_GRID_PARAMS.fillColor);
+    expect(sanitized.halftoneOpacity).toBe(1);
     expect(sanitized.backgroundColor).toBe(DEFAULT_GRID_PARAMS.backgroundColor);
     expect(sanitized.backgroundGrid.opacity).toBe(1);
     expect(sanitized.backgroundGrid.extension).toBe(100);
     expect(sanitized.labels[0].text).toBe("Label");
-    expect(sanitized.labels[0].color).toBe("#e4e4e7");
+    expect(sanitized.labels[0].color).toBe("#bbbbbb");
     expect(sanitized.labels[0].x).toBe(0);
     expect(sanitized.labels[0].y).toBe(255);
     expect(sanitized.coloredCells[0].x).toBe(0);
@@ -138,6 +140,7 @@ describe("gridState", () => {
     if (result.success) {
       expect(result.data.width).toBe(12);
       expect(result.data.depth).toBe(8);
+      expect(result.data.halftoneOpacity).toBe(0.1);
       expect(result.data.labels[0]).toMatchObject({
         id: "label-1",
         x: 11,

@@ -30,19 +30,13 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
   onParamChangeEphemeral,
   onInteractionStart,
 }) => {
-  // Helper for buttons (discrete changes use commit immediately)
   const handlePresetClick = (newParams: Partial<GridParams>) => {
     onParamChange(newParams);
   };
 
   const handleDimensionChange = (axis: "width" | "depth", val: number) => {
-    // Clamp logic for dimension reduction
     const newDim = Math.round(val);
     const newParams = { ...params, [axis]: newDim };
-
-    // We need to clamp existing items if grid shrinks
-    // Note: For ephemeral updates, we usually just update the value.
-    // Complex clamping logic might be heavy for 60fps, but for width/depth it's okay.
 
     const clampColoredCell = (cell: ColoredCell): ColoredCell => ({
       ...cell,
@@ -62,32 +56,28 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
     onParamChangeEphemeral({ ...newParams, coloredCells: newColoredCells, labels: newLabels });
   };
 
-  const baseButtonClass =
-    "tactile-surface py-2 px-3 rounded text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-100 flex justify-center items-center";
-  const toolButtonActive =
-    "active text-indigo-400 !border-t-black/20 !border-b-white/10 !bg-zinc-950";
-
   return (
     <FloatingPanel
       title="Grid Layout"
       icon={<Grid3x3 size={15} />}
-      initialPosition={{ x: 24, y: 80 }}
+      initialPosition={{ x: 24, y: 88 }}
       collapseOnSmallScreens
     >
-      <CollapsibleSection
-        icon={<Square size={12} className="text-zinc-500" />}
-        label="Dimensions"
-        defaultOpen
-      >
-        <div className="grid grid-cols-2 gap-2 mb-4">
+      <CollapsibleSection icon={<Square size={12} />} label="Dimensions" defaultOpen>
+        <div className="mb-4 grid grid-cols-2 gap-2">
           {Object.entries(PRESETS).map(([name, p]) => (
-            <button key={name} onClick={() => handlePresetClick(p)} className={baseButtonClass}>
+            <button
+              key={name}
+              type="button"
+              onClick={() => handlePresetClick(p)}
+              className="tui-btn"
+            >
               {name}
             </button>
           ))}
         </div>
         <ControlSlider
-          icon={<MoveHorizontal size={12} className="text-zinc-500" />}
+          icon={<MoveHorizontal size={12} />}
           label="Width (X)"
           value={params.width}
           onSlideStart={onInteractionStart}
@@ -95,7 +85,7 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
           max={128}
         />
         <ControlSlider
-          icon={<MoveVertical size={12} className="text-zinc-500" />}
+          icon={<MoveVertical size={12} />}
           label="Depth (Y)"
           value={params.depth}
           onSlideStart={onInteractionStart}
@@ -104,24 +94,22 @@ const GridSettingsPanel: React.FC<GridSettingsPanelProps> = ({
         />
       </CollapsibleSection>
 
-      <CollapsibleSection
-        icon={<Milestone size={12} className="text-zinc-500" />}
-        label="Projection"
-        defaultOpen
-      >
-        <div className="grid grid-cols-3 gap-2 mb-3">
+      <CollapsibleSection icon={<Milestone size={12} />} label="Projection" defaultOpen>
+        <div className="mb-3 grid grid-cols-3 gap-2">
           {Object.entries(PROJECTION_PRESETS).map(([name, value]) => (
             <button
               key={name}
+              type="button"
               onClick={() => handlePresetClick({ projectionAngle: value })}
-              className={`${baseButtonClass} ${params.projectionAngle === value ? toolButtonActive : ""}`}
+              className="tui-btn"
+              aria-pressed={params.projectionAngle === value}
             >
               {name}
             </button>
           ))}
         </div>
         <ControlSlider
-          icon={<Orbit size={12} className="text-zinc-500" />}
+          icon={<Orbit size={12} />}
           label="Angle"
           value={params.projectionAngle}
           onSlideStart={onInteractionStart}

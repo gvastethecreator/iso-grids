@@ -96,7 +96,9 @@ const App: React.FC = () => {
           y: gridY,
           text: "Label",
           orientation: "horizontal",
-          color: "#e4e4e7",
+          color:
+            getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() ||
+            "#bbbbbb",
         };
 
         updateGridParams({ labels: [...gridParams.labels, nextLabel] });
@@ -185,8 +187,14 @@ const App: React.FC = () => {
     clonedSvgElement.setAttribute("width", container.clientWidth.toString());
     clonedSvgElement.setAttribute("height", container.clientHeight.toString());
 
+    const rootStyle = getComputedStyle(document.documentElement);
+    const paper = rootStyle.getPropertyValue("--paper").trim() || "#111111";
+    const ink = rootStyle.getPropertyValue("--ink").trim() || "#bbbbbb";
+    clonedSvgElement.style.backgroundColor = paper;
+
     const serializer = new XMLSerializer();
     let source = serializer.serializeToString(clonedSvgElement);
+    source = source.replaceAll("var(--paper)", paper).replaceAll("var(--ink)", ink);
 
     if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
       source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
@@ -225,7 +233,10 @@ const App: React.FC = () => {
 
         const context = canvas.getContext("2d");
         if (context) {
-          context.fillStyle = gridParams.backgroundColor;
+          const paper =
+            getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() ||
+            "#111111";
+          context.fillStyle = paper;
           context.fillRect(0, 0, canvas.width, canvas.height);
           context.drawImage(image, 0, 0, canvas.width, canvas.height);
           triggerDownload(canvas.toDataURL("image/png"), "isometric-grid.png");
@@ -236,7 +247,7 @@ const App: React.FC = () => {
 
       image.src = url;
     },
-    [getSvgString, gridParams.backgroundColor, triggerDownload],
+    [getSvgString, triggerDownload],
   );
 
   const handleSaveJson = useCallback(() => {
@@ -275,16 +286,9 @@ const App: React.FC = () => {
     [replaceGridStateFromJson],
   );
 
-  const baseButtonClass =
-    "tactile-surface py-2 px-3 rounded text-[10px] font-bold uppercase tracking-wider text-zinc-400 hover:text-zinc-100 flex justify-center items-center";
-  const toolButtonActive =
-    "active text-indigo-400 !border-t-black/20 !border-b-white/10 !bg-zinc-950";
-
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-black font-sans text-zinc-300 selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="app-shell relative h-screen w-screen overflow-hidden">
       <Header />
-
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.8)_100%)]"></div>
 
       <div className="absolute inset-0 z-0">
         <div className="relative flex h-full w-full items-center justify-center">
@@ -313,7 +317,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <div className="fixed bottom-6 left-6 z-20">
+      <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2">
         <ZoomControls
           zoom={currentZoom}
           onZoomIn={zoomIn}
@@ -350,12 +354,12 @@ const App: React.FC = () => {
         <FloatingPanel
           title="Label Options"
           icon={<Settings size={15} />}
-          initialPosition={{ right: 24, bottom: 100 }}
+          initialPosition={{ right: 24, bottom: 88 }}
           width="260px"
         >
-          <div className="mb-4">
-            <label className="mb-2 flex items-center gap-2 text-xs font-semibold text-zinc-400">
-              <Type size={12} className="text-zinc-500" /> Text Content
+          <div className="tui-field">
+            <label className="tui-label mb-2">
+              <Type size={12} className="tui-icon" /> Text Content
             </label>
             <input
               type="text"
@@ -364,12 +368,12 @@ const App: React.FC = () => {
               onChange={(event) =>
                 handleLabelUpdate({ id: selectedLabel.id, text: event.target.value })
               }
-              className="w-full rounded border border-white/5 bg-black/40 p-2.5 font-sans text-sm text-zinc-200 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)] outline-none transition focus:border-indigo-500/50 focus:bg-black/60 focus:text-white"
+              className="tui-input"
             />
           </div>
 
           <ControlColor
-            icon={<Palette size={12} className="text-zinc-500" />}
+            icon={<Palette size={12} />}
             label="Text Color"
             value={selectedLabel.color}
             onInteractionStart={handleLabelSnapshot}
@@ -377,18 +381,20 @@ const App: React.FC = () => {
           />
 
           <div className="mt-4">
-            <label className="mb-2 flex items-center gap-2 text-xs font-semibold text-zinc-400">
-              <Orbit size={12} className="text-zinc-500" /> Orientation
+            <label className="tui-label mb-2">
+              <Orbit size={12} className="tui-icon" /> Orientation
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(["horizontal", "top-x", "top-y"] as LabelOrientation[]).map((orientation) => (
                 <button
                   key={orientation}
+                  type="button"
                   onClick={() => {
                     beginInteraction();
                     handleLabelUpdate({ id: selectedLabel.id, orientation });
                   }}
-                  className={`${baseButtonClass} capitalize ${selectedLabel.orientation === orientation ? toolButtonActive : ""}`}
+                  className="tui-btn capitalize"
+                  aria-pressed={selectedLabel.orientation === orientation}
                 >
                   {orientation.replace("top-", "")}
                 </button>

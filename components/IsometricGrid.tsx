@@ -34,6 +34,19 @@ interface IsometricGridProps extends Omit<GridParams, "viewState"> {
 const ANIM_DURATION = 0.05;
 const ANIM_EASE = "power1.out";
 
+function isChromeInk(color: string) {
+  const value = color.trim().toLowerCase();
+  return (
+    value === "#bbbbbb" ||
+    value === "#bbb" ||
+    value === "#cccccc" ||
+    value === "#ccc" ||
+    value === "#111111" ||
+    value === "#111" ||
+    value === "#e4e4e7"
+  );
+}
+
 const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref) => {
   const propsRef = useRef(props);
   propsRef.current = props;
@@ -193,20 +206,15 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       duration: ANIM_DURATION,
       ease: ANIM_EASE,
     });
-    gsap.to(internalSvgRef.current, {
-      backgroundColor: props.backgroundColor,
-      duration: ANIM_DURATION,
-      ease: ANIM_EASE,
-    });
-  }, [projection.translateX, projection.translateY, props.backgroundColor]);
+  }, [projection.translateX, projection.translateY]);
 
   useEffect(() => {
     if (!bgGridGroupRef.current?.children) return;
-    const { backgroundGrid, lineColor, lineThickness, width, depth } = props;
+    const { backgroundGrid, lineThickness, width, depth } = props;
     const { toIso } = projection;
     gsap.to(bgGridGroupRef.current, {
-      opacity: backgroundGrid.enabled ? backgroundGrid.opacity : 0,
-      attr: { stroke: lineColor, "stroke-width": lineThickness },
+      opacity: backgroundGrid.enabled ? 1 : 0,
+      attr: { stroke: "var(--ink)", "stroke-width": Math.max(0.35, lineThickness * 0.45) },
       duration: ANIM_DURATION,
       ease: ANIM_EASE,
     });
@@ -241,24 +249,12 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         duration: ANIM_DURATION,
         ease: ANIM_EASE,
       });
-  }, [
-    props.backgroundGrid,
-    props.lineColor,
-    props.lineThickness,
-    props.width,
-    props.depth,
-    projection,
-  ]);
+  }, [props.backgroundGrid, props.lineThickness, props.width, props.depth, projection]);
 
   useEffect(() => {
     if (!fillGroupRef.current?.children) return;
-    const { fillColor, width, depth } = props;
+    const { width, depth } = props;
     const { toIso } = projection;
-    gsap.to(fillGroupRef.current, {
-      attr: { fill: fillColor, stroke: fillColor },
-      duration: ANIM_DURATION,
-      ease: ANIM_EASE,
-    });
 
     let fillPathData = "";
     if (width > 0 && depth > 0) {
@@ -273,14 +269,14 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
     const fillPath = fillGroupRef.current.children[0];
     if (fillPath)
       gsap.to(fillPath, { attr: { d: fillPathData }, duration: ANIM_DURATION, ease: ANIM_EASE });
-  }, [props.fillColor, props.width, props.depth, projection]);
+  }, [props.width, props.depth, projection]);
 
   useEffect(() => {
     if (!mainGridLinesGroupRef.current?.children) return;
-    const { lineColor, lineThickness, width, depth } = props;
+    const { lineThickness, width, depth } = props;
     const { toIso } = projection;
     gsap.to(mainGridLinesGroupRef.current, {
-      attr: { stroke: lineColor, "stroke-width": lineThickness },
+      attr: { stroke: "var(--ink)", "stroke-width": lineThickness },
       duration: ANIM_DURATION,
       ease: ANIM_EASE,
     });
@@ -310,7 +306,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         duration: ANIM_DURATION,
         ease: ANIM_EASE,
       });
-  }, [props.lineColor, props.lineThickness, props.width, props.depth, projection]);
+  }, [props.lineThickness, props.width, props.depth, projection]);
 
   useEffect(() => {
     if (!coloredCellsGroupRef.current) return;
@@ -355,7 +351,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
           ease: ANIM_EASE,
         });
         gsap.to(labelGroup.querySelector("text"), {
-          attr: { fill: label.color },
+          attr: { fill: isChromeInk(label.color) ? "var(--ink)" : label.color },
           duration: ANIM_DURATION,
           ease: ANIM_EASE,
         });
@@ -714,12 +710,12 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       if (props.activeTool !== "select") return;
       const target = e.currentTarget as SVGElement;
       if (target.tagName === "g") {
-        gsap.to(target, { scale: 1.1, duration: 0.2, ease: "back.out(2)" });
+        gsap.to(target, { scale: 1.03, duration: 0.16, ease: "power2.out" });
       } else {
         gsap.to(target, {
-          stroke: "#ffffff",
+          stroke: "var(--color-canvas-guide)",
           strokeWidth: 4 / viewStateRef.current.zoom,
-          duration: 0.2,
+          duration: 0.16,
           ease: "power2.out",
         });
       }
@@ -732,9 +728,9 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
       if (props.activeTool !== "select") return;
       const target = e.currentTarget as SVGElement;
       if (target.tagName === "g") {
-        gsap.to(target, { scale: 1, duration: 0.2, ease: "power2.out" });
+        gsap.to(target, { scale: 1, duration: 0.16, ease: "power2.out" });
       } else {
-        gsap.to(target, { stroke: "none", duration: 0.2, ease: "power2.out" });
+        gsap.to(target, { stroke: "none", duration: 0.16, ease: "power2.out" });
       }
     },
     [props.activeTool],
@@ -748,7 +744,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
   return (
     <div
       ref={containerRef}
-      className="w-full h-full overflow-hidden relative"
+      className="iso-canvas relative h-full w-full overflow-hidden"
       aria-label="Isometric grid canvas"
       onMouseDown={handlePanMouseDown}
       onMouseMove={handleContainerMouseMove}
@@ -760,9 +756,31 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
         ref={internalSvgRef}
         width="100%"
         height="100%"
-        style={{ backgroundColor: props.backgroundColor }}
+        style={{ backgroundColor: "var(--paper)", color: "var(--ink)" }}
         onClick={handleSvgClick}
       >
+        <defs>
+          <pattern
+            id="iso-grid-halftone"
+            width="0.2"
+            height="0.2"
+            patternUnits="userSpaceOnUse"
+            patternTransform={
+              projection.TILE_WIDTH > 0 && projection.TILE_HEIGHT > 0
+                ? `matrix(${projection.TILE_WIDTH / 2} ${projection.TILE_HEIGHT / 2} ${-projection.TILE_WIDTH / 2} ${projection.TILE_HEIGHT / 2} 0 0)`
+                : undefined
+            }
+          >
+            <rect width="0.2" height="0.2" fill="var(--paper)" />
+            <circle
+              cx="0.1"
+              cy="0.1"
+              r="0.048"
+              fill="var(--ink)"
+              fillOpacity={props.halftoneOpacity}
+            />
+          </pattern>
+        </defs>
         <g ref={viewGroupRef}>
           <g ref={groupRef}>
             <g
@@ -775,7 +793,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
               <path key="bg-y-lines" />
               <path key="bg-x-lines" />
             </g>
-            <g ref={fillGroupRef} strokeWidth="0.5">
+            <g ref={fillGroupRef} fill="url(#iso-grid-halftone)" stroke="none">
               <path key="fill-cells" />
             </g>
             <g
@@ -786,7 +804,7 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
               <path
                 style={{ visibility: "hidden" }}
                 fill="none"
-                stroke="#6366f1"
+                stroke="var(--color-canvas-guide)"
                 strokeWidth={3 / viewStateRef.current.zoom}
                 strokeDasharray={`${6 / viewStateRef.current.zoom}`}
                 vectorEffect="non-scaling-stroke"
@@ -844,14 +862,14 @@ const IsometricGrid = forwardRef<SVGSVGElement, IsometricGridProps>((props, ref)
                   style={{ cursor: "pointer" }}
                 >
                   <text
-                    fontFamily="'Rubik', sans-serif"
-                    fontWeight="500"
-                    fontSize={`${13 / viewStateRef.current.zoom}`}
+                    fontFamily="'Departure Mono', ui-monospace, monospace"
+                    fontWeight="400"
+                    fontSize={`${11 / viewStateRef.current.zoom}`}
                     textAnchor="middle"
                     dominantBaseline="middle"
                     style={{
                       paintOrder: "stroke",
-                      stroke: props.backgroundColor,
+                      stroke: "var(--paper)",
                       strokeWidth: `${2.5 / viewStateRef.current.zoom}px`,
                       strokeLinecap: "butt",
                       strokeLinejoin: "miter",

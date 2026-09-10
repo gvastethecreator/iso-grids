@@ -1,20 +1,46 @@
-import React from "react";
-import { Hexagon } from "lucide-react";
+import React, { useState } from "react";
+
+const STORAGE_KEY = "iso-grid-chrome-theme";
+
+function suppressThemeTransitions() {
+  const style = document.createElement("style");
+  style.append(document.createTextNode("*,*::before,*::after{transition:none !important}"));
+  document.head.append(style);
+  void document.body.offsetHeight;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => style.remove());
+  });
+}
 
 const Header: React.FC = () => {
+  const [theme, setTheme] = useState<"dark" | "light">(() =>
+    document.documentElement.dataset.theme === "light" ? "light" : "dark",
+  );
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    suppressThemeTransitions();
+    document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
+    window.localStorage.setItem(STORAGE_KEY, next);
+    setTheme(next);
+  };
+
   return (
-    <div className="absolute top-0 left-0 p-6 z-0 pointer-events-none select-none opacity-50 hover:opacity-100 transition-opacity duration-500">
-      <div className="flex items-center gap-3">
-        <div className="p-2 bg-zinc-900 rounded-lg border border-zinc-800 shadow-neo-sm">
-          <Hexagon className="w-6 h-6 text-indigo-500" />
-        </div>
-        <div>
-          <h1 className="text-lg font-bold text-zinc-100 tracking-tight font-sans leading-none">
-            Isometric Grid
-          </h1>
-          <p className="text-[10px] font-mono text-zinc-500 mt-1">PRO TOOL v1.0</p>
-        </div>
+    <div className="absolute top-0 left-0 z-20 flex items-start gap-2 p-6">
+      <div className="tui-wordmark">
+        <h1 className="tui-wordmark-title">ISO Grid</h1>
+        <p className="tui-wordmark-meta">Isometric editor</p>
       </div>
+      <button
+        type="button"
+        className="tui-btn tui-invert"
+        onClick={toggleTheme}
+        aria-label={theme === "dark" ? "Switch to light interface" : "Switch to dark interface"}
+        aria-pressed={theme === "light"}
+      >
+        BW
+      </button>
     </div>
   );
 };

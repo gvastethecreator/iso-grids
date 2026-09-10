@@ -1,4 +1,4 @@
-import React, { useState, useRef, ReactNode } from "react";
+import React, { useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronUp } from "lucide-react";
 
 interface ControlProps {
@@ -30,31 +30,32 @@ export const ControlSlider: React.FC<SliderProps> = ({
   unit = "",
 }) => {
   const safeValue = isNaN(value) ? min : value;
+  const progress = ((safeValue - min) / (max - min)) * 100;
 
   return (
-    <div className="mb-4">
-      <div className="flex justify-between items-center mb-1.5">
-        <label className="flex items-center gap-2 text-xs font-semibold text-zinc-400 select-none">
-          {icon} {label}
+    <div className="tui-field">
+      <div className="tui-field-head">
+        <label className="tui-label">
+          <span className="tui-icon">{icon}</span>
+          {label}
         </label>
-        <span className="text-[10px] font-mono text-zinc-500 bg-black/40 px-1.5 py-0.5 rounded border border-white/5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]">
+        <span className="tui-value">
           {safeValue}
           {unit}
         </span>
       </div>
-      <div className="relative h-6 flex items-center">
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={safeValue}
-          onPointerDown={onSlideStart}
-          onPointerUp={onSlideEnd}
-          onInput={(e) => onChange(parseFloat(e.currentTarget.value))}
-          className="w-full"
-        />
-      </div>
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={safeValue}
+        onPointerDown={onSlideStart}
+        onPointerUp={onSlideEnd}
+        onInput={(e) => onChange(parseFloat(e.currentTarget.value))}
+        className="tui-range"
+        style={{ "--range-progress": `${progress}%` } as CSSProperties}
+      />
     </div>
   );
 };
@@ -75,25 +76,25 @@ export const ControlColor: React.FC<ColorProps> = ({
   const colorInputValue = /^#[0-9a-f]{6}$/i.test(value) ? value : "#000000";
 
   return (
-    <div className="flex justify-between items-center mb-3 relative">
-      <label className="flex items-center gap-2 text-xs font-semibold text-zinc-400 select-none">
-        {icon}
+    <div className="tui-color-row">
+      <label className="tui-label">
+        <span className="tui-icon">{icon}</span>
         {label}
       </label>
-      <div className="flex items-center gap-2 bg-black/20 p-1 rounded-lg border border-white/5 shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]">
+      <div className="tui-color-control">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           aria-label={`${label} hex value`}
-          className="w-16 bg-transparent p-0.5 font-mono text-[10px] text-center text-zinc-300 outline-none uppercase"
+          className="tui-color-hex"
         />
         <input
           type="color"
           value={colorInputValue}
           onPointerDown={onInteractionStart}
           onChange={(event) => onChange(event.currentTarget.value)}
-          className="native-color-input w-7 h-7 cursor-pointer rounded border border-black/30"
+          className="native-color-input h-7 w-7 cursor-pointer"
           aria-label={`Change color for ${label}`}
         />
       </div>
@@ -107,32 +108,15 @@ interface ToggleProps extends ControlProps {
 }
 
 export const Toggle: React.FC<ToggleProps> = ({ label, icon, checked, onChange }) => (
-  <label className="flex items-center justify-between cursor-pointer mb-3 select-none p-1 rounded hover:bg-white/5 transition-colors">
-    <span className="flex items-center gap-2 text-xs font-semibold text-zinc-400">
-      {icon}
+  <label className="tui-toggle">
+    <span className="tui-label">
+      <span className="tui-icon">{icon}</span>
       {label}
     </span>
-    <div className="relative">
-      <input
-        type="checkbox"
-        className="sr-only"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-      />
-      {/* Track */}
-      <div
-        className={`block w-10 h-5 rounded-full transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6),inset_0_0_2px_rgba(0,0,0,0.4),0_1px_0_rgba(255,255,255,0.05)] ${checked ? "bg-indigo-900/60" : "bg-zinc-900"}`}
-      ></div>
-
-      {/* Thumb */}
-      <div
-        className={`absolute left-0.5 top-0.5 w-4 h-4 rounded-full transition-transform duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] 
-            bg-linear-to-b from-zinc-200 to-zinc-400
-            shadow-[0_2px_4px_rgba(0,0,0,0.4),inset_0_1px_0_white]
-            border border-black/20
-            ${checked ? "translate-x-5 from-indigo-200 to-indigo-400" : ""}`}
-      ></div>
-    </div>
+    <input type="checkbox" checked={checked} onChange={(e) => onChange(e.currentTarget.checked)} />
+    <span className="tui-toggle-track" aria-hidden="true">
+      <span className="tui-toggle-thumb" />
+    </span>
   </label>
 );
 
@@ -148,29 +132,24 @@ export const CollapsibleSection: React.FC<SectionProps> = ({
   defaultOpen = false,
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
-  const contentRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="mb-2 bg-black/20 rounded-lg border border-white/5 overflow-hidden">
+    <div className="tui-section">
       <button
-        className="w-full flex justify-between items-center text-xs font-bold text-zinc-300 hover:text-white transition-colors py-2 px-3 bg-white/5 hover:bg-white/10"
+        type="button"
+        className="tui-section-toggle"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
       >
-        <span className="flex items-center gap-2 select-none drop-shadow-sm">
-          {icon}
+        <span className="tui-label">
+          <span className="tui-icon">{icon}</span>
           {label}
         </span>
-        <ChevronUp
-          className={`w-3 h-3 text-zinc-500 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-        />
+        <ChevronUp className="tui-chevron h-3 w-3" data-open={isOpen ? "true" : "false"} />
       </button>
-      <div
-        ref={contentRef}
-        className="overflow-hidden transition-[height] duration-300 ease-in-out"
-        style={{ height: isOpen ? contentRef.current?.scrollHeight : 0 }}
-      >
-        <div className="p-3 border-t border-black/20 shadow-[inset_0_4px_6px_rgba(0,0,0,0.2)]">
-          {children}
+      <div className="tui-section-body" data-open={isOpen ? "true" : "false"}>
+        <div className="tui-section-body-inner">
+          <div className="tui-section-content">{children}</div>
         </div>
       </div>
     </div>

@@ -62,6 +62,8 @@ export interface GridParams {
   lineColor: string;
   /** Default fill color for grid cells. */
   fillColor: string;
+  /** Opacity of the isometric halftone fill, from 0 to 1. */
+  halftoneOpacity: number;
   /** Background color of the SVG canvas. */
   backgroundColor: string;
   /** Array of all text labels on the grid. */

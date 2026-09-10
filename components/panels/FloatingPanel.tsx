@@ -54,9 +54,9 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
 
   useEffect(() => {
     const timeout = setTimeout(() => {
-      if (panelRef.current)
-        panelRef.current.style.transition =
-          "transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), height 300ms ease-in-out";
+      if (panelRef.current) {
+        panelRef.current.style.transition = "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)";
+      }
     }, 100);
     return () => clearTimeout(timeout);
   }, []);
@@ -101,8 +101,7 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
     window.removeEventListener("mouseup", handleMouseUp);
 
     if (!panelRef.current) return;
-    panelRef.current.style.transition =
-      "transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), height 300ms ease-in-out";
+    panelRef.current.style.transition = "transform 220ms cubic-bezier(0.23, 1, 0.32, 1)";
 
     const rect = panelRef.current.getBoundingClientRect();
     const vw = window.innerWidth;
@@ -229,31 +228,15 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
     return style;
   };
 
-  // Neo-Tactile Classes
-  const panelClasses = `
-    fixed 
-    bg-zinc-900/80 backdrop-blur-xl 
-    rounded-xl 
-    shadow-[0_8px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] 
-    overflow-hidden 
-    draggable-panel 
-    border border-black/50
-    ring-1 ring-white/10
-    group
-    z-30
-  `;
-
   const panelStyle = {
     ...getStyle(),
     width: width ?? "280px",
-    opacity: 1,
-    viewTransitionName: `panel-${title.replace(/\s+/g, "-")}`,
   } as React.CSSProperties;
 
   return (
     <div
       ref={panelRef}
-      className={panelClasses}
+      className="tui-panel"
       style={panelStyle}
       role="dialog"
       aria-modal="false"
@@ -261,27 +244,18 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
       aria-describedby={instructionsId}
     >
       <header
-        className="
-            flex items-center justify-between p-2 
-            cursor-grab active:cursor-grabbing 
-          bg-[linear-gradient(to_bottom,rgba(255,255,255,0.05),transparent)]
-            border-b border-black/40
-        "
+        className="tui-panel-header"
         onMouseDown={handleMouseDown}
         onKeyDown={handleHeaderKeyDown}
         tabIndex={0}
         aria-describedby={instructionsId}
       >
-        <div className="flex items-center gap-2 text-zinc-100 select-none pl-1">
-          <GripVertical
-            size={14}
-            className="text-zinc-600 group-hover:text-zinc-400 transition-colors"
-          />
-          <div className="text-indigo-400 drop-shadow-md">{icon}</div>
-          <h3
-            id={titleId}
-            className="font-semibold text-[11px] uppercase tracking-wider text-zinc-300 drop-shadow-sm"
-          >
+        <div className="flex items-center gap-2 pl-0.5 select-none">
+          <GripVertical size={14} className="opacity-70" />
+          <span className="tui-icon" style={{ color: "inherit" }}>
+            {icon}
+          </span>
+          <h3 id={titleId} className="tui-panel-title">
             {title}
           </h3>
         </div>
@@ -293,7 +267,7 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
           ref={toggleButtonRef}
           type="button"
           onClick={handleTogglePanel}
-          className="p-1 text-zinc-500 hover:text-zinc-200 hover:bg-white/10 rounded-md transition-colors"
+          className="tui-panel-toggle"
           aria-label={isOpen ? `Collapse ${title}` : `Expand ${title}`}
           aria-controls={contentId}
           aria-expanded={isOpen}
@@ -304,11 +278,14 @@ const FloatingPanel: React.FC<FloatingPanelProps> = ({
       <div
         id={contentId}
         ref={contentRef}
-        className="overflow-hidden transition-[height] duration-300 ease-in-out bg-zinc-900/30"
-        style={{ height: isOpen ? contentRef.current?.scrollHeight : 0 }}
+        className="tui-panel-body"
+        data-open={isOpen ? "true" : "false"}
         aria-hidden={!isOpen}
+        inert={!isOpen}
       >
-        <div className="p-4">{children}</div>
+        <div className="tui-panel-body-inner">
+          <div className="tui-panel-content">{children}</div>
+        </div>
       </div>
     </div>
   );
