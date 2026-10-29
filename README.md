@@ -27,4 +27,4 @@ Browser SPA. JSON files are the only state I/O. Remaining limits are in `docs/kn
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled Departure Mono font is under the SIL Open Font License 1.1: [OFL.txt](public/fonts/departure-mono/OFL.txt).

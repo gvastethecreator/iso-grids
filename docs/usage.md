@@ -18,7 +18,7 @@ Vite serves the editor at http://localhost:3000.
 - `T`: create labels.
 - `Ctrl+Z` / `Ctrl+Shift+Z`: undo / redo.
 - Wheel: zoom centered on the pointer.
-- Lower-right menu: export SVG or PNG, or save and load JSON.
+- Lower-right menu: export SVG or PNG, or save and load JSON. A rejected JSON file shows its reasons in a dismissible notice at the top.
 - `BW` in the header inverts chrome and canvas between `#111` and `#BBB`. Grid fill is a two-color halftone; Styling controls its opacity.
 
 Panel headers accept arrow keys to move, `Enter`/Space to open or close, and `Escape` to close.

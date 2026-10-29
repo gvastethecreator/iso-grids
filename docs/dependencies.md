@@ -24,6 +24,14 @@ The old `react-color` picker was removed. Controls use `<input type="color">`.
 | tests         | Vitest 5.0.0, jsdom 30.0.1, Testing Library 16.3.2     |
 | optional flow | Vite+ 0.2.8 through `vp:*`                             |
 
+## Assets
+
+| Asset          | Version | License                                            |
+| -------------- | ------: | -------------------------------------------------- |
+| Departure Mono |   1.500 | SIL OFL 1.1, `public/fonts/departure-mono/OFL.txt` |
+
+The `.woff2` and `OFL.txt` are byte-identical to the upstream `v1.500` release by Helena Zhang. The OFL allows bundling and redistribution with software. The font is not renamed or sold alone.
+
 ## Constraints
 
 - TypeScript 7 is used as the CLI only. CSS side imports need `vite/client`.

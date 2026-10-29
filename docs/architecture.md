@@ -4,7 +4,7 @@ ISO Grid is a client-side SPA. It has no backend and no remote persistence. JSON
 
 ## Main flow
 
-1. `App.tsx` composes panels and coordinates tools, selection, view, and files.
+1. `App.tsx` composes panels and coordinates tools, selection, and view. File export/import is delegated to `utils/gridIO.ts`.
 2. `useGridEditorState` keeps the validated state and its undo/redo history.
 3. `IsometricGrid` projects the domain to SVG and handles paint, drag, pan, and zoom.
 4. Panels receive values and callbacks. They do not keep a copy of the domain.
@@ -14,6 +14,8 @@ ISO Grid is a client-side SPA. It has no backend and no remote persistence. JSON
 
 - `types.ts`: contracts for the grid, cells, labels, and view.
 - `utils/gridState.ts`: defaults, normalization, and the Zod schema.
+- `utils/gridIO.ts`: SVG/PNG export, JSON save, and JSON import. Export and import use the DOM and file APIs; state rules stay in `gridState.ts`.
+- `components/Notice.tsx`: inline `role="alert"` message for import errors.
 - `hooks/`: reusable state and interaction hooks.
 - `components/panels/`: controls grouped by domain.
 - `components/IsometricGrid.tsx`: SVG render and interaction. GSAP stays isolated here.
@@ -30,6 +32,7 @@ ISO Grid is a client-side SPA. It has no backend and no remote persistence. JSON
 - Export clones the SVG, removes preview/selection overlays, and bakes `--paper` / `--ink` so the file does not depend on page CSS.
 - Commands are direct and must not write leftover logs by default.
 - On viewports up to 640 px, panels start collapsed so the canvas stays visible. Each header still works with keyboard or touch.
+- Import errors show in a dismissible inline notice, not a native `alert()`. A successful import clears it.
 - Temporary export URLs are released after the download starts, not on the same tick.
 
 ## Quality
