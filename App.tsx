@@ -4,6 +4,7 @@ import { Type, Settings, Palette, Orbit } from "lucide-react";
 import { ControlColor } from "./components/Controls";
 import Header from "./components/Header";
 import IsometricGrid from "./components/IsometricGrid";
+import Notice from "./components/Notice";
 import ExportMenu from "./components/panels/ExportMenu";
 import FloatingPanel from "./components/panels/FloatingPanel";
 import GridSettingsPanel from "./components/panels/GridSettingsPanel";
@@ -14,10 +15,13 @@ import { useGridEditorState } from "./hooks/useGridEditorState";
 import { useGridView } from "./hooks/useGridView";
 import { useKeyboardToolShortcuts } from "./hooks/useKeyboardToolShortcuts";
 import type { CellLabel, LabelOrientation } from "./types";
-
-const scheduleObjectUrlRevoke = (url: string) => {
-  window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
-};
+import {
+  exportGridImage,
+  formatImportError,
+  importGridJsonFile,
+  saveGridJson,
+  type ExportFormat,
+} from "./utils/gridIO";
 
 const App: React.FC = () => {
   const {
@@ -38,10 +42,10 @@ const App: React.FC = () => {
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
   const [paintColor, setPaintColor] = useState("#4ade80");
   const [selectedLabelId, setSelectedLabelId] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const svgGridRef = useRef<SVGSVGElement>(null);
   const gridContainerRef = useRef<HTMLDivElement>(null);
-  const jsonInputRef = useRef<HTMLInputElement>(null);
 
   useKeyboardToolShortcuts({ setActiveTool, undo, redo });
 
@@ -159,129 +163,28 @@ const App: React.FC = () => {
     [beginInteraction, gridParams.labels, selectedLabelId, updateGridParams],
   );
 
-  const triggerDownload = useCallback((href: string, fileName: string) => {
-    const link = document.createElement("a");
-    link.href = href;
-    link.download = fileName;
-    document.body.append(link);
-    link.click();
-    link.remove();
+  const handleExport = useCallback((format: ExportFormat) => {
+    exportGridImage(svgGridRef.current, gridContainerRef.current, format);
   }, []);
-
-  const getSvgString = useCallback((): string | null => {
-    const svgElement = svgGridRef.current;
-    if (!svgElement) {
-      return null;
-    }
-
-    const clonedSvgElement = svgElement.cloneNode(true) as SVGSVGElement;
-    for (const selector of ["#preview-group", "#selection-highlight-group"]) {
-      clonedSvgElement.querySelector(selector)?.remove();
-    }
-
-    const container = gridContainerRef.current;
-    if (!container) {
-      return null;
-    }
-
-    clonedSvgElement.setAttribute("width", container.clientWidth.toString());
-    clonedSvgElement.setAttribute("height", container.clientHeight.toString());
-
-    const rootStyle = getComputedStyle(document.documentElement);
-    const paper = rootStyle.getPropertyValue("--paper").trim() || "#111111";
-    const ink = rootStyle.getPropertyValue("--ink").trim() || "#bbbbbb";
-    clonedSvgElement.style.backgroundColor = paper;
-
-    const serializer = new XMLSerializer();
-    let source = serializer.serializeToString(clonedSvgElement);
-    source = source.replaceAll("var(--paper)", paper).replaceAll("var(--ink)", ink);
-
-    if (!source.match(/^<svg[^>]+xmlns="http:\/\/www\.w3\.org\/2000\/svg"/)) {
-      source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
-    }
-
-    return `<?xml version="1.0" standalone="no"?>\r\n${source}`;
-  }, []);
-
-  const handleExport = useCallback(
-    (format: "svg" | "png") => {
-      const svgString = getSvgString();
-      if (!svgString) {
-        return;
-      }
-
-      const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-
-      if (format === "svg") {
-        triggerDownload(url, "isometric-grid.svg");
-        scheduleObjectUrlRevoke(url);
-        return;
-      }
-
-      const image = new Image();
-      image.onload = () => {
-        const container = gridContainerRef.current;
-        if (!container) {
-          URL.revokeObjectURL(url);
-          return;
-        }
-
-        const canvas = document.createElement("canvas");
-        canvas.width = container.clientWidth;
-        canvas.height = container.clientHeight;
-
-        const context = canvas.getContext("2d");
-        if (context) {
-          const paper =
-            getComputedStyle(document.documentElement).getPropertyValue("--paper").trim() ||
-            "#111111";
-          context.fillStyle = paper;
-          context.fillRect(0, 0, canvas.width, canvas.height);
-          context.drawImage(image, 0, 0, canvas.width, canvas.height);
-          triggerDownload(canvas.toDataURL("image/png"), "isometric-grid.png");
-        }
-
-        URL.revokeObjectURL(url);
-      };
-
-      image.src = url;
-    },
-    [getSvgString, triggerDownload],
-  );
 
   const handleSaveJson = useCallback(() => {
-    const json = JSON.stringify(gridParams, null, 2);
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    triggerDownload(url, "isometric-grid-state.json");
-    scheduleObjectUrlRevoke(url);
-  }, [gridParams, triggerDownload]);
+    saveGridJson(gridParams);
+  }, [gridParams]);
 
   const handleLoadJson = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      const file = event.target.files?.[0];
+    async (event: React.ChangeEvent<HTMLInputElement>) => {
+      const input = event.target;
+      const file = input.files?.[0];
       if (!file) {
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = (loadEvent) => {
-        try {
-          const text = typeof loadEvent.target?.result === "string" ? loadEvent.target.result : "";
-          const parseResult = replaceGridStateFromJson(text);
-
-          if (!parseResult.success) {
-            alert(`${parseResult.message}\n\n${parseResult.issues.join("\n")}`);
-          }
-        } finally {
-          if (jsonInputRef.current) {
-            jsonInputRef.current.value = "";
-          }
-        }
-      };
-
-      reader.readAsText(file);
+      try {
+        const result = await importGridJsonFile(file, replaceGridStateFromJson);
+        setNotice(result.success ? null : formatImportError(result));
+      } finally {
+        input.value = "";
+      }
     },
     [replaceGridStateFromJson],
   );
@@ -289,6 +192,8 @@ const App: React.FC = () => {
   return (
     <div className="app-shell relative h-screen w-screen overflow-hidden">
       <Header />
+
+      {notice && <Notice message={notice} onDismiss={() => setNotice(null)} />}
 
       <div className="absolute inset-0 z-0">
         <div className="relative flex h-full w-full items-center justify-center">
@@ -404,12 +309,7 @@ const App: React.FC = () => {
         </FloatingPanel>
       )}
 
-      <ExportMenu
-        onExport={handleExport}
-        onSaveJson={handleSaveJson}
-        onLoadJson={handleLoadJson}
-        fileInputRef={jsonInputRef}
-      />
+      <ExportMenu onExport={handleExport} onSaveJson={handleSaveJson} onLoadJson={handleLoadJson} />
     </div>
   );
 };

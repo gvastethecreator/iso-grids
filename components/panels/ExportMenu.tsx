@@ -5,17 +5,12 @@ interface ExportMenuProps {
   onExport: (format: "svg" | "png") => void;
   onSaveJson: () => void;
   onLoadJson: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  fileInputRef: React.RefObject<HTMLInputElement | null>;
 }
 
-const ExportMenu: React.FC<ExportMenuProps> = ({
-  onExport,
-  onSaveJson,
-  onLoadJson,
-  fileInputRef,
-}) => {
+const ExportMenu: React.FC<ExportMenuProps> = ({ onExport, onSaveJson, onLoadJson }) => {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
