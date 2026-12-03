@@ -15,8 +15,13 @@ const config: UserConfig & { fmt: { ignorePatterns: string[] } } = {
     ],
   },
   server: {
-    port: 3000,
+    port: 33777,
     host: true,
+    strictPort: true,
+  },
+  preview: {
+    port: 33778,
+    strictPort: true,
   },
   resolve: {
     alias: {

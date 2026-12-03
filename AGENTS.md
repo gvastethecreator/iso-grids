@@ -14,7 +14,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Vite listens on port 3000.
+Vite listens on port 33777.
 
 ## Commands
 

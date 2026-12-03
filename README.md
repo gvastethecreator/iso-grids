@@ -11,7 +11,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Vite serves the editor at http://localhost:3000. `V` selects, `B` paints, and `T` adds a label. The lower-right menu exports SVG or PNG and saves or loads JSON.
+Vite serves the editor at http://localhost:33777. `V` selects, `B` paints, and `T` adds a label. The lower-right menu exports SVG or PNG and saves or loads JSON.
 
 ## Documentation
 

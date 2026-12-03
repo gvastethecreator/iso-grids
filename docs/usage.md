@@ -9,7 +9,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Vite serves the editor at http://localhost:3000.
+Vite serves the editor at http://localhost:33777.
 
 ## Editor
 
