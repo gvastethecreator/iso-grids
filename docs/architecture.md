@@ -37,4 +37,4 @@ ISO Grid is a client-side SPA. It has no backend and no remote persistence. JSON
 
 ## Quality
 
-`pnpm run check` validates format, lint, types, and tests. `pnpm run ci` also runs the production build. The generated map lives in `docs/codemap/`.
+`pnpm run check` validates format, lint, types, and tests. `pnpm run ci` also runs the production build.

@@ -19,7 +19,6 @@ Vite serves the editor at http://localhost:33777. `V` selects, `B` paints, and `
 - [Architecture](docs/architecture.md)
 - [Dependencies](docs/dependencies.md)
 - [Known limits](docs/known-limits.md)
-- [Code map](docs/codemap/codemap.html)
 
 ## Status
 

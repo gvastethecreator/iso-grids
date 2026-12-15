@@ -39,7 +39,6 @@ React 19, TypeScript 7, Vite 8/Rolldown, Tailwind CSS 4, GSAP, OXC, and Vitest. 
 - [Usage](docs/usage.md): install, shortcuts, and commands
 - [Dependencies](docs/dependencies.md): stack, engines, and install policy
 - [Known limits](docs/known-limits.md): remaining work
-- [Code map](docs/codemap/codemap.html): generated module map
 
 ## Logs
 
